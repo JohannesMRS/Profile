@@ -35,3 +35,17 @@ export function updateSection(scrollTop: number) {
   const f = i < last ? Math.min(1, Math.max(0, (y - tops[i]) / span)) : 0;
   scrollState.section = i + f;
 }
+
+/**
+ * DOM -> 3D bridge for hover/focus state. Same rule: plain mutable object,
+ * written by DOM event handlers, read inside useFrame.
+ */
+export const uiState = {
+  /** project shown on the monitor (hovered/focused row in Projects) */
+  project: 0,
+  /** pointer is over the portrait in About (DOM or 3D frame) */
+  portrait: false,
+};
+
+/** 3D -> DOM: the monitor asks the matching ProjectDialog to open. */
+export const OPEN_PROJECT = "workshop:open-project";

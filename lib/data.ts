@@ -230,7 +230,7 @@ export const ABOUT = [
 
 export const ABOUT_PHOTO = {
   src: "/assets/jo-pixel(2).jpeg",
-  real: "/assets/jo.png",
+  real: "/assets/jo-800.webp",
   alt: "Foto Johannes Mario Rafael Sibarani",
   caption: "JMRS · Medan, Indonesia",
 };

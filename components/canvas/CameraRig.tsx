@@ -5,11 +5,8 @@ import { useFrame } from "@react-three/fiber";
 import { CatmullRomCurve3, MathUtils, Vector3 } from "three";
 import { scrollState } from "@/lib/scroll-store";
 import { ANCHORS } from "./anchors";
+import { cameraStop } from "./objects/shared";
 
-const smooth = (e0: number, e1: number, x: number) => {
-  const t = MathUtils.clamp((x - e0) / (e1 - e0), 0, 1);
-  return t * t * (3 - 2 * t);
-};
 
 /**
  * Moves the default camera along a Catmull-Rom rail through ANCHORS.
@@ -31,12 +28,8 @@ export default function CameraRig({ mobile }: { mobile: boolean }) {
 
   useFrame((state, delta) => {
     const n = ANCHORS.length - 1;
-    const s = scrollState.section;
-    const i = Math.floor(s);
-    // Dwell: hold on the object for the first half of a section, then travel.
-    // Reduced motion: snap to the nearest stop instead of travelling.
-    const eased = scrollState.reducedMotion ? Math.round(s) : i + smooth(0.45, 1, s - i);
-    const t = MathUtils.clamp(eased / n, 0, 1);
+    // Dwells on each stop, snaps under reduced motion (see cameraStop).
+    const t = MathUtils.clamp(cameraStop() / n, 0, 1);
 
     posCurve.getPoint(t, pos);
     lookCurve.getPoint(t, look);

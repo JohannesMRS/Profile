@@ -30,6 +30,11 @@ export default function Section({
       aria-labelledby={`${id}-title`}
       className={`relative min-h-dvh overflow-x-clip px-5 md:px-10 py-28 md:py-40 outline-none ${className}`}
     >
+      {/* Scrim: darkens the 3D scene behind the text column so copy always reads. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 hidden w-[70%] md:block ${side === "left" ? "left-0 bg-gradient-to-r" : "right-0 bg-gradient-to-l"} from-bg/90 via-bg/60 to-transparent`}
+      />
       <p
         aria-hidden="true"
         data-speed="0.6"

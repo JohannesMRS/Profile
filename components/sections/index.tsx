@@ -155,7 +155,7 @@ export function About() {
     <Section id="about" object="the photo frame" word="me" side="right">
       <Title id="about">The person behind the desk.</Title>
       <div className="mt-14 grid gap-10 sm:grid-cols-[13rem_1fr]">
-        <figure data-reveal>
+        <figure data-reveal data-portrait>
           <div className="group relative aspect-[4/5] overflow-hidden border border-line bg-surface">
             {/* Pixel portrait; the real photo fades in on hover/focus */}
             {/* eslint-disable-next-line @next/next/no-img-element */}

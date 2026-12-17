@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { OPEN_PROJECT, uiState } from "@/lib/scroll-store";
 import type { Project } from "@/lib/data";
 
 /** A project row that opens its case study in a native <dialog>. */
@@ -8,11 +9,24 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
   const ref = useRef<HTMLDialogElement>(null);
   const n = String(index + 1).padStart(2, "0");
 
+  // Clicking the 3D monitor while it shows this project opens this dialog.
+  useEffect(() => {
+    const onOpen = (e: Event) => (e as CustomEvent<number>).detail === index && ref.current?.showModal();
+    addEventListener(OPEN_PROJECT, onOpen);
+    return () => removeEventListener(OPEN_PROJECT, onOpen);
+  }, [index]);
+
+  const show = () => {
+    uiState.project = index;
+  };
+
   return (
     <>
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
+        onPointerEnter={show}
+        onFocus={show}
         className="group grid w-full grid-cols-[3ch_1fr] md:grid-cols-[3ch_1fr_auto] items-baseline gap-x-6 gap-y-2 border-t border-line py-8 text-left"
       >
         <span className="text-xs text-muted tabular-nums">{n}</span>

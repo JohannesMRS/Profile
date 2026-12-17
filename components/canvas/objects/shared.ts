@@ -1,0 +1,55 @@
+import { MathUtils, type Texture } from "three";
+import { scrollState } from "@/lib/scroll-store";
+
+export const C = {
+  wall: "#17130f",
+  wood: "#3b2a1d",
+  woodDark: "#241a12",
+  paper: "#d9cfbf",
+  ink: "#1b1815",
+  metal: "#2c2824",
+  cork: "#6b4b30",
+  gold: "#c8973f",
+  lamp: "#ffb547",
+};
+
+/** NAV indices, so objects know which section is "theirs". */
+export const SEC = { home: 0, skills: 1, stack: 2, projects: 3, organization: 4, achievements: 5, about: 6, contact: 7 };
+
+/**
+ * Where the camera is along the stops, as a continuous index. It dwells on a
+ * stop for the first 45% of a section, then travels. CameraRig uses the same
+ * value, so "focus" always matches what is actually framed.
+ */
+export function cameraStop() {
+  const s = scrollState.section;
+  if (scrollState.reducedMotion) return Math.round(s);
+  const i = Math.floor(s);
+  return i + MathUtils.smoothstep(s - i, 0.45, 1);
+}
+
+/** 1 while the camera is framing section `i`'s object, fading to 0 one stop away. */
+export const focusOf = (i: number) => 1 - MathUtils.clamp(Math.abs(cameraStop() - i), 0, 1);
+
+/** Progress through section `i`: 0 when it arrives, 1 when the next one arrives. */
+export const progressOf = (i: number) => MathUtils.clamp(scrollState.section - i, 0, 1);
+
+/** Crop a texture like CSS object-fit: cover onto a plane of the given aspect (w/h). */
+export function cover(tex: Texture, planeAspect: number) {
+  const img = tex.image as { width: number; height: number } | undefined;
+  if (!img) return tex;
+  const imgAspect = img.width / img.height;
+  if (imgAspect > planeAspect) {
+    tex.repeat.set(planeAspect / imgAspect, 1);
+    tex.offset.set((1 - tex.repeat.x) / 2, 0);
+  } else {
+    tex.repeat.set(1, imgAspect / planeAspect);
+    tex.offset.set(0, (1 - tex.repeat.y) / 2);
+  }
+  return tex;
+}
+
+/** Pointer cursor for clickable meshes (the canvas sits under the DOM). */
+export const setCursor = (on: boolean) => {
+  document.documentElement.style.cursor = on ? "pointer" : "";
+};
