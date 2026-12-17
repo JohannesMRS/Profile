@@ -1,13 +1,27 @@
-import { NAV } from "@/lib/data";
+import Nav from "@/components/Nav";
+import MotionProvider from "@/components/MotionProvider";
+import { About, Achievements, Contact, Hero, Organization, Projects, Skills, Stack } from "@/components/sections";
 
-// Stage 2 scaffold: real sections, navbar and motion arrive in stage 3.
 export default function Home() {
   return (
-    <main className="min-h-dvh grid place-content-center gap-6 px-6">
-      <h1 className="font-display italic text-[clamp(3rem,11vw,10rem)] leading-[0.9] tracking-[-0.03em]">
-        The <span className="text-lamp">Workshop</span>
-      </h1>
-      <p className="text-muted text-xs uppercase tracking-[0.12em]">{NAV.map((n) => n.label).join(" · ")}</p>
-    </main>
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-lamp focus:p-3 focus:text-bg">
+        Skip to content
+      </a>
+      <Nav />
+      {/* Stage 4: fixed 3D canvas mounts here, behind <main>. */}
+      <main id="main" className="relative z-10">
+        <Hero />
+        <Skills />
+        <Stack />
+        <Projects />
+        <Organization />
+        <Achievements />
+        <About />
+      </main>
+      <Contact />
+      <div aria-hidden="true" className="grain" />
+      <MotionProvider />
+    </>
   );
 }

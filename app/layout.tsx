@@ -16,7 +16,11 @@ export const viewport: Viewport = { themeColor: "#0b0a09", viewportFit: "cover" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${newsreader.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Mark JS before paint so reveal styles apply without a flash of visible-then-hidden content. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         {children}
         <Analytics />
