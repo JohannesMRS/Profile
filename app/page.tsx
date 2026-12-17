@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import MotionProvider from "@/components/MotionProvider";
+import Stage from "@/components/canvas/Stage";
 import { About, Achievements, Contact, Hero, Organization, Projects, Skills, Stack } from "@/components/sections";
 
 export default function Home() {
@@ -9,7 +10,7 @@ export default function Home() {
         Skip to content
       </a>
       <Nav />
-      {/* Stage 4: fixed 3D canvas mounts here, behind <main>. */}
+      <Stage />
       <main id="main" className="relative z-10">
         <Hero />
         <Skills />

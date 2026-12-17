@@ -186,7 +186,7 @@ export function About() {
 export function Contact() {
   const email = CONTACT.find((c) => c.href.startsWith("mailto:"));
   return (
-    <footer id="contact" tabIndex={-1} aria-labelledby="contact-title" className="relative flex min-h-dvh flex-col justify-between px-5 md:px-10 pt-40 pb-10 outline-none">
+    <footer id="contact" tabIndex={-1} aria-labelledby="contact-title" className="relative z-10 flex min-h-dvh flex-col justify-between px-5 md:px-10 pt-40 pb-10 outline-none">
       <div>
         <p data-reveal className="text-xs uppercase tracking-[0.12em] text-muted">
           <span aria-hidden="true" className="mr-2 inline-block size-1.5 -translate-y-px rounded-full bg-lamp-dim" />

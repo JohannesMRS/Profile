@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { scrollState } from "@/lib/scroll-store";
+import { measureSections, scrollState, updateSection } from "@/lib/scroll-store";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,6 +24,14 @@ export default function MotionProvider() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     scrollState.reducedMotion = reduced;
 
+    measureSections();
+    updateSection(scrollY);
+    const ro = new ResizeObserver(() => {
+      measureSections();
+      updateSection(scrollY);
+    });
+    ro.observe(document.body);
+
     let lenis: Lenis | null = null;
     const onTick = (time: number) => lenis?.raf(time * 1000);
 
@@ -32,15 +40,20 @@ export default function MotionProvider() {
       lenis.on("scroll", (l: Lenis) => {
         scrollState.progress = l.progress;
         scrollState.velocity = l.velocity;
+        updateSection(l.scroll);
         ScrollTrigger.update();
       });
       gsap.ticker.add(onTick);
       gsap.ticker.lagSmoothing(0);
-    } else {
-      const onScroll = () => {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        scrollState.progress = max > 0 ? scrollY / max : 0;
-      };
+    }
+
+    // Without Lenis (reduced motion) read native scroll instead.
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      scrollState.progress = max > 0 ? scrollY / max : 0;
+      updateSection(scrollY);
+    };
+    if (reduced) {
       addEventListener("scroll", onScroll, { passive: true });
       onScroll();
     }
@@ -111,6 +124,8 @@ export default function MotionProvider() {
 
     return () => {
       ctx.revert();
+      ro.disconnect();
+      removeEventListener("scroll", onScroll);
       document.removeEventListener("click", onClick);
       gsap.ticker.remove(onTick);
       lenis?.destroy();
