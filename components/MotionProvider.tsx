@@ -75,18 +75,7 @@ export default function MotionProvider() {
     const ctx = gsap.context(() => {
       if (reduced) return; // CSS leaves everything visible
 
-      // Hero plays on load, as an intro sequence, instead of waiting for scroll.
-      gsap.to("#home [data-reveal]", {
-        clipPath: OPEN,
-        y: 0,
-        duration: 1.2,
-        ease: "expo.out",
-        stagger: 0.12,
-        delay: 0.15,
-      });
-
-      gsap.utils.toArray<HTMLElement>(":not(#home) > [data-reveal], section:not(#home) [data-reveal], footer [data-reveal]").forEach((el) => {
-        if (el.closest("#home")) return;
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.to(el, {
           clipPath: OPEN,
           y: 0,

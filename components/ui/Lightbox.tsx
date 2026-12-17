@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Img } from "@/lib/data";
+import { variant } from "@/lib/images";
 
 /** Thumbnail button that opens a native <dialog> gallery. */
 export default function Lightbox({ images, title, className = "" }: { images: Img[]; title: string; className?: string }) {
@@ -20,18 +21,23 @@ export default function Lightbox({ images, title, className = "" }: { images: Im
           ref.current?.showModal();
         }}
         className={`group relative block overflow-hidden bg-surface ${className}`}
-        aria-label={`Open photos: ${title} (${images.length})`}
       >
+        <span className="sr-only">Open photos: {title}</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={images[0].src}
+          src={variant(images[0].src, "thumb")}
           alt=""
+          width={480}
+          height={360}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover grayscale-[0.4] transition duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04] group-hover:grayscale-0"
         />
         {images.length > 1 && (
-          <span className="absolute bottom-2 right-2 bg-bg/80 px-1.5 text-[11px] tabular-nums">+{images.length - 1}</span>
+          <span className="absolute bottom-2 right-2 bg-bg/80 px-1.5 text-[11px] tabular-nums">
+            <span className="sr-only">, </span>+{images.length - 1}
+            <span className="sr-only"> more</span>
+          </span>
         )}
       </button>
 
@@ -47,7 +53,15 @@ export default function Lightbox({ images, title, className = "" }: { images: Im
       >
         <figure className="flex flex-col">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={images[i].src} alt={images[i].alt ?? ""} className="max-h-[75dvh] w-full object-contain bg-bg" />
+          <img
+            src={variant(images[i].src, "full")}
+            alt={images[i].alt ?? ""}
+            width={1600}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+            className="max-h-[75dvh] w-full h-auto object-contain bg-bg"
+          />
           <figcaption className="flex items-center justify-between gap-4 border-t border-line px-4 py-3 text-xs">
             <span className="text-muted">{images[i].alt || title}</span>
             <span className="flex items-center gap-1 shrink-0">

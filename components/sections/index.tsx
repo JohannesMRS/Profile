@@ -9,19 +9,19 @@ export function Hero() {
   return (
     <section id="home" tabIndex={-1} aria-labelledby="home-title" className="relative flex min-h-dvh flex-col justify-end px-5 md:px-10 pb-14 pt-28 outline-none">
       <h1 id="home-title" className="font-display leading-[0.82] tracking-[-0.045em]">
-        <span data-reveal data-speed="0.75" className="block text-[clamp(4.5rem,17vw,17rem)]">
+        <span data-intro style={{ "--i": 0 } as React.CSSProperties} data-speed="0.75" className="block text-[clamp(4.5rem,17vw,17rem)]">
           Johannes
         </span>
-        <span data-reveal data-speed="0.9" className="block pl-[8vw] italic text-[clamp(4.5rem,17vw,17rem)]">
+        <span data-intro style={{ "--i": 1 } as React.CSSProperties} data-speed="0.9" className="block pl-[8vw] italic text-[clamp(4.5rem,17vw,17rem)]">
           Sibarani<span className="text-lamp">.</span>
         </span>
       </h1>
       <div className="mt-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-        <p data-reveal className="max-w-[44ch] text-muted">
+        <p data-intro style={{ "--i": 2 } as React.CSSProperties} className="max-w-[44ch] text-muted">
           Web developer from Medan. I care more about clean code than a thousand lines of it — and I break every problem
           into small, honest pieces.
         </p>
-        <a data-reveal href="#skills" className="group inline-flex min-h-11 items-center gap-3 text-xs uppercase tracking-[0.12em]">
+        <a data-intro style={{ "--i": 3 } as React.CSSProperties} href="#skills" className="group inline-flex min-h-11 items-center gap-3 text-xs uppercase tracking-[0.12em]">
           Turn on the lamp
           <span aria-hidden="true" className="inline-block transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-y-1">
             ↓
@@ -159,11 +159,13 @@ export function About() {
           <div className="group relative aspect-[4/5] overflow-hidden border border-line bg-surface">
             {/* Pixel portrait; the real photo fades in on hover/focus */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ABOUT_PHOTO.src} alt={ABOUT_PHOTO.alt} loading="lazy" className="h-full w-full object-cover [image-rendering:pixelated]" />
+            <img src={ABOUT_PHOTO.src} alt={ABOUT_PHOTO.alt} width={400} height={500} loading="lazy" className="h-full w-full object-cover [image-rendering:pixelated]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={ABOUT_PHOTO.real}
               alt=""
+              width={400}
+              height={500}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100"
             />

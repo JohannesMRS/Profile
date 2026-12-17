@@ -23,8 +23,10 @@ export const SEC = { home: 0, skills: 1, stack: 2, projects: 3, organization: 4,
  */
 export function cameraStop() {
   const s = scrollState.section;
-  if (scrollState.reducedMotion) return Math.round(s);
   const i = Math.floor(s);
+  // Reduced motion: cut instead of travel, halfway through the travel window,
+  // so the cut lands where the smooth camera would be halfway there.
+  if (scrollState.reducedMotion) return s - i < 0.725 ? i : i + 1;
   return i + MathUtils.smoothstep(s - i, 0.45, 1);
 }
 

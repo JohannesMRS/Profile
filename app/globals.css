@@ -48,6 +48,22 @@ body {
   }
 }
 
+/*
+ * Hero intro: pure CSS so it starts with the first paint instead of waiting for
+ * JS (keeps LCP fast). Uses the `translate` property, not `transform`, so it
+ * never fights the GSAP parallax transform on the same elements.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] {
+    animation: intro 1.2s var(--ease-out) both;
+    animation-delay: calc(150ms + var(--i, 0) * 120ms);
+  }
+}
+@keyframes intro {
+  from { clip-path: inset(-50% -50% 100% -50%); translate: 0 1.5rem; }
+  to { clip-path: inset(-50% -50% -50% -50%); translate: 0 0; }
+}
+
 /* Cinematic vignette (::before) + film grain (::after) */
 .grain { position: fixed; inset: 0; z-index: 35; pointer-events: none; }
 .grain::before {

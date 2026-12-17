@@ -37,9 +37,11 @@ export default function Nav() {
 
   return (
     <>
+    {/* Top fade so content scrolling under the transparent bar stays out of the way. */}
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-30 h-24 bg-gradient-to-b from-bg via-bg/80 to-transparent" />
     <header className="fixed inset-x-0 top-0 z-40 mix-blend-difference text-fg">
       <div className="flex items-center justify-between px-5 md:px-10 h-16">
-        <a href="#home" className="text-xs uppercase tracking-[0.12em]">
+        <a href="#home" className="inline-flex min-h-11 items-center text-xs uppercase tracking-[0.12em]">
           JMRS<span className="text-lamp">.</span>
         </a>
 

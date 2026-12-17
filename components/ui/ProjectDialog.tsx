@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { OPEN_PROJECT, uiState } from "@/lib/scroll-store";
 import type { Project } from "@/lib/data";
+import { variant } from "@/lib/images";
 
 /** A project row that opens its case study in a native <dialog>. */
 export default function ProjectDialog({ p, index }: { p: Project; index: number }) {
@@ -48,7 +49,7 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
         className="m-auto max-h-[90dvh] w-[min(960px,94vw)] overflow-y-auto bg-surface text-fg p-0 backdrop:bg-bg/85 backdrop:backdrop-blur-sm"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.screenshot} alt={`Screenshot of ${p.title}`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top bg-bg" />
+        <img src={variant(p.screenshot, "full")} alt={`Screenshot of ${p.title}`} width={1600} height={1000} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top bg-bg" />
         <div className="p-6 md:p-10">
           <div className="flex items-start justify-between gap-4">
             <div>

@@ -24,7 +24,7 @@ export const ANCHORS: Anchor[] = [
   // stack: keyboard (object on the left)
   a([0.0, 1.0, 1.35], [0.45, 0.0, 0.15], [0.05, 0.0, 0.25]),
   // projects: monitor (object on the right)
-  a([-0.3, 0.7, 1.25], [-0.45, 0.42, -0.42], [0.0, 0.45, -0.4]),
+  a([-0.38, 0.72, 1.3], [-0.6, 0.42, -0.42], [0.0, 0.45, -0.4]),
   // organization: corkboard on the wall (object on the left)
   a([-1.0, 1.12, 0.95], [-0.76, 0.95, -0.74], [-1.0, 0.92, -0.74]),
   // achievements: wall shelf with medals (object on the right)
