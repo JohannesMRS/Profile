@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Tokens from design-system/MASTER.md */
+@theme {
+  --color-bg: #0b0a09;
+  --color-surface: #161412;
+  --color-line: #2a2622;
+  --color-fg: #ede6da;
+  --color-muted: #9a9086;
+  --color-lamp: #ffb547;
+  --color-lamp-dim: #8a5a1c;
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --dur-micro: 180ms;
+  --dur-reveal: 900ms;
+  color-scheme: dark;
+}
+
+html { background: var(--color-bg); }
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-lamp); color: var(--color-bg); }
+:focus-visible { outline: 2px solid var(--color-lamp); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
