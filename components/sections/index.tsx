@@ -7,7 +7,7 @@ const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel
 
 export function Hero() {
   return (
-    <section id="home" tabIndex={-1} aria-labelledby="home-title" className="relative flex min-h-dvh flex-col justify-end px-5 md:px-10 pb-14 pt-28 outline-none">
+    <section id="home" tabIndex={-1} aria-labelledby="home-title" className="relative flex min-h-dvh flex-col justify-end px-5 md:px-10 pb-14 pt-28">
       <h1 id="home-title" className="font-display leading-[0.82] tracking-[-0.045em]">
         <span data-intro style={{ "--i": 0 } as React.CSSProperties} data-speed="0.75" className="block text-[clamp(4.5rem,17vw,17rem)]">
           Johannes
@@ -18,14 +18,10 @@ export function Hero() {
       </h1>
       <div className="mt-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
         <p data-intro style={{ "--i": 2 } as React.CSSProperties} className="max-w-[44ch] text-muted">
-          Web developer from Medan. I care more about clean code than a thousand lines of it — and I break every problem
-          into small, honest pieces.
+          Web developer from Medan who breaks every problem into small, honest pieces.
         </p>
-        <a data-intro style={{ "--i": 3 } as React.CSSProperties} href="#skills" className="group inline-flex min-h-11 items-center gap-3 text-xs uppercase tracking-[0.12em]">
-          Turn on the lamp
-          <span aria-hidden="true" className="inline-block transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-y-1">
-            ↓
-          </span>
+        <a data-intro style={{ "--i": 3 } as React.CSSProperties} href="#skills" className="group inline-flex min-h-11 items-center gap-3 text-xs">
+          <span className="border-b border-lamp pb-0.5 transition-colors duration-[var(--dur-micro)] group-hover:text-lamp">Turn on the lamp</span>
         </a>
       </div>
     </section>
@@ -65,7 +61,7 @@ export function Stack() {
       <div className="mt-14 space-y-10">
         {STACK.map((g) => (
           <div key={g.category}>
-            <h3 className="text-xs uppercase tracking-[0.12em] text-muted">{g.category}</h3>
+            <h3 className="text-xs text-muted">{g.category}</h3>
             <ul data-reveal-stagger className="mt-4 flex flex-wrap gap-2.5">
               {g.items.map((t) => (
                 <li key={t.name}>
@@ -138,8 +134,8 @@ export function Achievements() {
             <div>
               <h3 className="font-display text-2xl leading-tight">{a.title}</h3>
               <p className="mt-1 text-xs text-muted">
-                <span className="text-lamp sm:hidden">{a.year} · </span>
                 {a.issuer}
+                <span className="block text-lamp sm:hidden">{a.year}</span>
               </p>
               <p className="mt-3 max-w-[60ch] text-sm text-muted">{a.description}</p>
             </div>
@@ -175,7 +171,7 @@ export function About() {
         <dl data-reveal-stagger className="space-y-7">
           {ABOUT.map((a, i) => (
             <div key={a.t}>
-              <dt className="text-xs uppercase tracking-[0.12em] text-muted">{a.t}</dt>
+              <dt className="text-xs text-muted">{a.t}</dt>
               <dd className={`mt-1.5 ${i === 0 ? "font-display text-2xl leading-snug" : "text-sm"}`}>{a.p}</dd>
             </div>
           ))}
@@ -188,14 +184,10 @@ export function About() {
 export function Contact() {
   const email = CONTACT.find((c) => c.href.startsWith("mailto:"));
   return (
-    <footer id="contact" tabIndex={-1} aria-labelledby="contact-title" className="relative z-10 flex min-h-dvh flex-col justify-between px-5 md:px-10 pt-40 pb-10 outline-none">
+    <footer id="contact" tabIndex={-1} aria-labelledby="contact-title" className="relative z-10 flex min-h-dvh flex-col justify-between px-5 md:px-10 pt-40 pb-10">
       <div>
-        <p data-reveal className="text-xs uppercase tracking-[0.12em] text-muted">
-          <span aria-hidden="true" className="mr-2 inline-block size-1.5 -translate-y-px rounded-full bg-lamp-dim" />
-          the lamp goes off
-        </p>
-        <h2 id="contact-title" data-reveal className="mt-4 font-display text-[clamp(3.5rem,13vw,13rem)] leading-[0.85] tracking-[-0.045em]">
-          Let&apos;s <span className="italic">talk</span>
+        <h2 id="contact-title" data-reveal className="font-display italic text-[clamp(3.5rem,13vw,13rem)] leading-[0.85] tracking-[-0.045em]">
+          Let&apos;s talk
           <span className="text-lamp">.</span>
         </h2>
         {email && (
@@ -209,16 +201,17 @@ export function Contact() {
         )}
       </div>
       <div className="mt-24 flex flex-col gap-6 border-t border-line pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-        <ul className="flex flex-wrap gap-x-8 gap-y-2 uppercase tracking-[0.12em]">
+        <ul className="flex flex-wrap gap-x-8 gap-y-2">
           {CONTACT.filter((c) => !c.href.startsWith("mailto:")).map((c) => (
             <li key={c.label}>
               <a href={c.href} {...ext(c.href)} className="inline-flex min-h-11 items-center hover:text-lamp">
-                {c.label} ↗<span className="sr-only"> (opens in new tab)</span>
+                {c.label}
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
             </li>
           ))}
         </ul>
-        <p className="text-muted">© {new Date().getFullYear()} Johannes Mario Rafael Sibarani · Medan</p>
+        <p className="text-muted">© {new Date().getFullYear()} Johannes Mario Rafael Sibarani, Medan</p>
       </div>
     </footer>
   );

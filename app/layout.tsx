@@ -8,7 +8,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], v
 
 export const metadata: Metadata = {
   title: "Johannes Mario Rafael Sibarani",
-  description: "Portfolio of Johannes Mario Rafael Sibarani — web developer from Medan.",
+  description: "Portfolio of Johannes Mario Rafael Sibarani, web developer from Medan.",
   icons: { icon: "/favicon.svg" },
 };
 

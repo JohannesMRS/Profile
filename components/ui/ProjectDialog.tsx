@@ -37,8 +37,8 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
           </span>
           <span className="mt-3 block text-sm text-muted">{p.short}</span>
         </span>
-        <span className="col-start-2 md:col-start-auto text-xs uppercase tracking-[0.12em] text-muted">
-          {p.category} <span aria-hidden="true">↗</span>
+        <span className="col-start-2 md:col-start-auto text-xs text-muted">
+          {p.category}
         </span>
       </button>
 
@@ -53,14 +53,12 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
         <div className="p-6 md:p-10">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs uppercase tracking-[0.12em] text-lamp">
-                {n} · {p.category}
-              </p>
-              <h3 id={`p-${index}`} className="mt-2 font-display text-4xl md:text-5xl leading-none">
+              <h3 id={`p-${index}`} className="font-display text-4xl md:text-5xl leading-none">
                 {p.title}
               </h3>
+              <p className="mt-2 text-sm text-muted">{p.category}</p>
             </div>
-            <button type="button" className="min-h-11 px-3 text-xs uppercase tracking-[0.12em] hover:text-lamp" onClick={() => ref.current?.close()}>
+            <button type="button" className="min-h-11 px-3 text-xs hover:text-lamp" onClick={() => ref.current?.close()}>
               Close
             </button>
           </div>
@@ -74,14 +72,14 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
               ...(p.challenges && p.challenges !== "-" ? [["Challenges", p.challenges]] : []),
             ].map(([k, v]) => (
               <div key={k}>
-                <dt className="text-xs uppercase tracking-[0.12em] text-muted">{k}</dt>
+                <dt className="text-xs text-muted">{k}</dt>
                 <dd className="mt-1">{v}</dd>
               </div>
             ))}
             <div>
-              <dt className="text-xs uppercase tracking-[0.12em] text-muted">Features</dt>
+              <dt className="text-xs text-muted">Features</dt>
               <dd className="mt-1">
-                <ul className="list-['—_'] pl-4">
+                <ul className="list-disc pl-4 marker:text-lamp-dim">
                   {p.features.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
@@ -89,7 +87,7 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.12em] text-muted">Built with</dt>
+              <dt className="text-xs text-muted">Built with</dt>
               <dd className="mt-1">{p.tech.join(" / ")}</dd>
             </div>
           </dl>
@@ -98,12 +96,12 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
             <p className="mt-8 flex gap-6 text-sm">
               {p.repo && (
                 <a href={p.repo} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-lamp hover:text-lamp">
-                  Repository ↗<span className="sr-only"> (opens in new tab)</span>
+                  Repository<span className="sr-only"> (opens in new tab)</span>
                 </a>
               )}
               {p.live && (
                 <a href={p.live} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-lamp hover:text-lamp">
-                  Live site ↗<span className="sr-only"> (opens in new tab)</span>
+                  Live site<span className="sr-only"> (opens in new tab)</span>
                 </a>
               )}
             </p>

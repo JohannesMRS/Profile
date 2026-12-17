@@ -20,7 +20,7 @@ export default function Lightbox({ images, title, className = "" }: { images: Im
           setI(0);
           ref.current?.showModal();
         }}
-        className={`group relative block overflow-hidden bg-surface ${className}`}
+        className={`group relative block overflow-hidden bg-surface outline outline-1 -outline-offset-1 outline-transparent transition-[outline-color] duration-[var(--dur-micro)] hover:outline-lamp ${className}`}
       >
         <span className="sr-only">Open photos: {title}</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -31,7 +31,7 @@ export default function Lightbox({ images, title, className = "" }: { images: Im
           height={360}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover grayscale-[0.4] transition duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04] group-hover:grayscale-0"
+          className="h-full w-full object-cover grayscale-[0.4] transition-[filter] duration-700 ease-[var(--ease-out)] group-hover:grayscale-0"
         />
         {images.length > 1 && (
           <span className="absolute bottom-2 right-2 bg-bg/80 px-1.5 text-[11px] tabular-nums">
@@ -67,14 +67,14 @@ export default function Lightbox({ images, title, className = "" }: { images: Im
             <span className="flex items-center gap-1 shrink-0">
               {images.length > 1 && (
                 <>
-                  <button type="button" className="min-h-11 px-3 hover:text-lamp" onClick={() => go(-1)} aria-label="Previous photo">
-                    ←
+                  <button type="button" className="min-h-11 px-3 hover:text-lamp" onClick={() => go(-1)} >
+                    Previous
                   </button>
                   <span className="tabular-nums text-muted" aria-live="polite">
                     {i + 1}/{images.length}
                   </span>
-                  <button type="button" className="min-h-11 px-3 hover:text-lamp" onClick={() => go(1)} aria-label="Next photo">
-                    →
+                  <button type="button" className="min-h-11 px-3 hover:text-lamp" onClick={() => go(1)} >
+                    Next
                   </button>
                 </>
               )}

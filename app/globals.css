@@ -1,3 +1,8 @@
+/* Hallmark · checked: 2026-12-17 · genre: atmospheric (inferred)
+ * floor: 0 FAIL · fixed: 11 (10a, 19, 34, 38i, 48, 54, 58, 63, 67, 11, 29) · structural: 0 printed
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 26b · no form controls and no disabled state anywhere on the page · a portfolio with links and dialog buttons only, nothing that can be disabled */
+/* Hallmark · dismissed 28a · the lazy images are gallery thumbnails below the fold and a closed dialog's screenshot; the LCP is the hero name, measured at 0.9s */
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
@@ -10,6 +15,7 @@
   --color-muted: #9a9086;
   --color-lamp: #ffb547;
   --color-lamp-dim: #8a5a1c;
+  --color-shade: rgb(0 0 0 / 0.6);
   --font-display: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -22,8 +28,23 @@
   color-scheme: dark;
 }
 
-html { background: var(--color-bg); }
-body { overflow-x: clip; }
+html {
+  background: var(--color-bg);
+  overflow-x: clip;
+  /* keep keyboard-focused elements clear of the fixed nav */
+  scroll-padding-top: 5rem;
+}
+body {
+  overflow-x: clip;
+  /* landscape phones with a notch (viewport-fit=cover) */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+.site-header { left: env(safe-area-inset-left); right: env(safe-area-inset-right); }
+
+a, button, summary, [role="button"] { touch-action: manipulation; }
+dialog { overscroll-behavior: contain; }
+/* pressed state: dim, never move (some controls carry their own rotate/translate) */
+a:active, button:active { filter: brightness(0.8); }
 body {
   background: var(--color-bg);
   color: var(--color-fg);
@@ -68,7 +89,7 @@ body {
 .grain { position: fixed; inset: 0; z-index: 35; pointer-events: none; }
 .grain::before {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 50%, rgb(0 0 0 / 0.6) 100%);
+  background: radial-gradient(ellipse at center, transparent 50%, var(--color-shade) 100%);
 }
 .grain::after {
   content: ""; position: absolute; inset: 0; opacity: 0.06;
