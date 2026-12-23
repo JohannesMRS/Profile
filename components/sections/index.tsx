@@ -1,6 +1,11 @@
 import { ABOUT, ABOUT_PHOTO, ACHIEVEMENTS, CONTACT, ORGANIZATIONS, PROJECTS, SKILLS, STACK } from "@/lib/data";
 import Section, { Title } from "./Section";
 import ProjectDialog from "../ui/ProjectDialog";
+import MemoryArc from "@/components/ui/MemoryArc";
+import MemoryBoard from "@/components/ui/MemoryBoard";
+
+// Organization gallery under trial: MemoryBoard = option A (corkboard), MemoryArc = option B (3D ring).
+const OrgGallery = MemoryBoard;
 import Lightbox from "../ui/Lightbox";
 
 const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
@@ -104,9 +109,10 @@ export function Organization() {
       <ol className="mt-14 space-y-16">
         {ORGANIZATIONS.map((o, i) => (
           <li key={o.period} data-reveal className="grid gap-6 sm:grid-cols-[10rem_1fr]">
-            <Lightbox
+            <OrgGallery
               images={o.images}
               title={`${o.role}, ${o.period}`}
+              period={o.period}
               className={`aspect-[4/5] w-40 border-[6px] border-b-[22px] border-fg/90 shadow-2xl ${i % 2 ? "rotate-2" : "-rotate-2"}`}
             />
             <div>

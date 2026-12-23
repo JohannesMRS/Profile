@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { motionRef } from "@/lib/modal";
 import { measureSections, scrollState, updateSection } from "@/lib/scroll-store";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -37,6 +38,7 @@ export default function MotionProvider() {
 
     if (!reduced) {
       lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+      motionRef.lenis = lenis;
       lenis.on("scroll", (l: Lenis) => {
         scrollState.progress = l.progress;
         scrollState.velocity = l.velocity;
@@ -118,6 +120,7 @@ export default function MotionProvider() {
       document.removeEventListener("click", onClick);
       gsap.ticker.remove(onTick);
       lenis?.destroy();
+      motionRef.lenis = null;
     };
   }, []);
 

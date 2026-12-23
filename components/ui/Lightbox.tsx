@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { Img } from "@/lib/data";
 import { variant } from "@/lib/images";
+import { openDialog, unlockScroll } from "@/lib/modal";
 
 /** Thumbnail button that opens a native <dialog> gallery. */
 export default function Lightbox({ images, title, className = "" }: { images: Img[]; title: string; className?: string }) {
@@ -18,7 +19,7 @@ export default function Lightbox({ images, title, className = "" }: { images: Im
         type="button"
         onClick={() => {
           setI(0);
-          ref.current?.showModal();
+          openDialog(ref.current);
         }}
         className={`group relative block overflow-hidden bg-surface outline outline-1 -outline-offset-1 outline-transparent transition-[outline-color] duration-[var(--dur-micro)] hover:outline-lamp ${className}`}
       >
@@ -43,6 +44,8 @@ export default function Lightbox({ images, title, className = "" }: { images: Im
 
       <dialog
         ref={ref}
+        data-lenis-prevent
+        onClose={unlockScroll}
         aria-label={title}
         onClick={(e) => e.target === ref.current && ref.current?.close()}
         onKeyDown={(e) => {

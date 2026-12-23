@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { OPEN_PROJECT, uiState } from "@/lib/scroll-store";
 import type { Project } from "@/lib/data";
 import { variant } from "@/lib/images";
+import { openDialog, unlockScroll } from "@/lib/modal";
 
 /** A project row that opens its case study in a native <dialog>. */
 export default function ProjectDialog({ p, index }: { p: Project; index: number }) {
@@ -12,7 +13,7 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
 
   // Clicking the 3D monitor while it shows this project opens this dialog.
   useEffect(() => {
-    const onOpen = (e: Event) => (e as CustomEvent<number>).detail === index && ref.current?.showModal();
+    const onOpen = (e: Event) => (e as CustomEvent<number>).detail === index && openDialog(ref.current);
     addEventListener(OPEN_PROJECT, onOpen);
     return () => removeEventListener(OPEN_PROJECT, onOpen);
   }, [index]);
@@ -25,7 +26,7 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
     <>
       <button
         type="button"
-        onClick={() => ref.current?.showModal()}
+        onClick={() => openDialog(ref.current)}
         onPointerEnter={show}
         onFocus={show}
         className="group grid w-full grid-cols-[3ch_1fr] md:grid-cols-[3ch_1fr_auto] items-baseline gap-x-6 gap-y-2 border-t border-line py-8 text-left"
@@ -44,6 +45,8 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
 
       <dialog
         ref={ref}
+        data-lenis-prevent
+        onClose={unlockScroll}
         aria-labelledby={`p-${index}`}
         onClick={(e) => e.target === ref.current && ref.current?.close()}
         className="m-auto max-h-[90dvh] w-[min(960px,94vw)] overflow-y-auto bg-surface text-fg p-0 backdrop:bg-bg/85 backdrop:backdrop-blur-sm"
