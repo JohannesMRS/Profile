@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { OPEN_PROJECT, uiState } from "@/lib/scroll-store";
 import type { Project } from "@/lib/data";
 import { variant } from "@/lib/images";
@@ -10,6 +10,8 @@ import { openDialog, unlockScroll } from "@/lib/modal";
 export default function ProjectDialog({ p, index }: { p: Project; index: number }) {
   const ref = useRef<HTMLDialogElement>(null);
   const n = String(index + 1).padStart(2, "0");
+  const shots = [{ src: p.screenshot, alt: "Home page" }, ...(p.screenshots ?? [])];
+  const [shot, setShot] = useState(0);
 
   // Clicking the 3D monitor while it shows this project opens this dialog.
   useEffect(() => {
@@ -46,69 +48,120 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
       <dialog
         ref={ref}
         data-lenis-prevent
-        onClose={unlockScroll}
+        onClose={() => {
+          setShot(0);
+          unlockScroll();
+        }}
         aria-labelledby={`p-${index}`}
         onClick={(e) => e.target === ref.current && ref.current?.close()}
-        className="m-auto max-h-[90dvh] w-[min(960px,94vw)] overflow-y-auto bg-surface text-fg p-0 backdrop:bg-bg/85 backdrop:backdrop-blur-sm"
+        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-surface p-0 text-fg backdrop:bg-bg/85 backdrop:backdrop-blur-sm md:m-auto md:h-[min(760px,90dvh)] md:w-[min(1200px,94vw)] md:overflow-hidden md:border md:border-line"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={variant(p.screenshot, "full")} alt={`Screenshot of ${p.title}`} width={1600} height={1000} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top bg-bg" />
-        <div className="p-6 md:p-10">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h3 id={`p-${index}`} className="font-display text-4xl md:text-5xl leading-none">
-                {p.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted">{p.category}</p>
-            </div>
-            <button type="button" className="min-h-11 px-3 text-xs hover:text-lamp" onClick={() => ref.current?.close()}>
+        <div className="grid md:h-full md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          {/* Screens: stays put on desktop while the case study scrolls beside it */}
+          <div className="relative flex flex-col gap-3 bg-bg p-3 pt-16 md:min-h-0 md:gap-4 md:p-6">
+            <button
+              type="button"
+              onClick={() => ref.current?.close()}
+              className="absolute right-3 top-3 min-h-11 rounded-full border border-line bg-surface px-4 text-sm hover:border-lamp hover:text-lamp md:hidden"
+            >
               Close
             </button>
-          </div>
-          <p className="mt-6 max-w-[65ch] text-muted">{p.description}</p>
-
-          <dl className="mt-8 grid gap-6 md:grid-cols-2 text-sm">
-            {[
-              ["Problem", p.problem],
-              ["Solution", p.solution],
-              ["My contribution", p.contribution],
-              ...(p.challenges && p.challenges !== "-" ? [["Challenges", p.challenges]] : []),
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-xs text-muted">{k}</dt>
-                <dd className="mt-1">{v}</dd>
+            <div className="flex aspect-[16/10] items-center justify-center overflow-hidden md:aspect-auto md:min-h-0 md:flex-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={shots[shot].src}
+                src={variant(shots[shot].src, "full")}
+                alt={`${p.title}: ${shots[shot].alt}`}
+                width={1600}
+                height={1000}
+                decoding="async"
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+            {shots.length > 1 && (
+              <div className="flex gap-3 overflow-x-auto" role="group" aria-label="Screens">
+                {shots.map((s, k) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    aria-pressed={k === shot}
+                    aria-label={s.alt}
+                    onClick={() => setShot(k)}
+                    className={`h-16 w-24 shrink-0 overflow-hidden border-2 transition-[border-color] duration-[var(--dur-micro)] md:h-[72px] md:w-[120px] ${k === shot ? "border-lamp" : "border-line hover:border-muted"}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={variant(s.src, "thumb")} alt="" width={480} height={300} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+                  </button>
+                ))}
               </div>
-            ))}
-            <div>
-              <dt className="text-xs text-muted">Features</dt>
-              <dd className="mt-1">
-                <ul className="list-disc pl-4 marker:text-lamp-dim">
-                  {p.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-muted">Built with</dt>
-              <dd className="mt-1">{p.tech.join(" / ")}</dd>
-            </div>
-          </dl>
+            )}
+          </div>
 
-          {(p.repo || p.live) && (
-            <p className="mt-8 flex gap-6 text-sm">
-              {p.repo && (
-                <a href={p.repo} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-lamp hover:text-lamp">
-                  Repository<span className="sr-only"> (opens in new tab)</span>
-                </a>
+          {/* Case study */}
+          <div className="flex flex-col md:min-h-0 md:border-l md:border-line">
+            <div className="hidden items-center justify-between gap-4 border-b border-line px-8 py-4 md:flex">
+              <span className="text-sm text-muted">{p.category}</span>
+              <button type="button" className="min-h-11 rounded-full border border-line px-4 text-sm hover:border-lamp hover:text-lamp" onClick={() => ref.current?.close()}>
+                Close
+              </button>
+            </div>
+            <div className="p-6 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:p-8">
+              <p className="mb-3 text-sm text-muted md:hidden">{p.category}</p>
+              <h3 id={`p-${index}`} className="font-display text-4xl leading-none md:text-5xl">
+                {p.title}
+              </h3>
+              <p className="mt-6 max-w-[65ch] text-muted">{p.description}</p>
+
+              <dl className="mt-8 grid gap-6 text-sm">
+                {[
+                  ["Problem", p.problem],
+                  ["Solution", p.solution],
+                  ["My contribution", p.contribution],
+                  ...(p.challenges && p.challenges !== "-" ? [["Challenges", p.challenges]] : []),
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-xs text-lamp">{k}</dt>
+                    <dd className="mt-1">{v}</dd>
+                  </div>
+                ))}
+                <div>
+                  <dt className="text-xs text-lamp">Features</dt>
+                  <dd className="mt-1">
+                    <ul className="list-disc pl-4 marker:text-lamp-dim">
+                      {p.features.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-lamp">Built with</dt>
+                  <dd className="mt-2 flex flex-wrap gap-2">
+                    {p.tech.map((t) => (
+                      <span key={t} className="rounded-full border border-line px-3 py-1 text-xs">
+                        {t}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+
+              {(p.repo || p.live) && (
+                <p className="mt-8 flex gap-6 pb-2 text-sm">
+                  {p.repo && (
+                    <a href={p.repo} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-lamp hover:text-lamp">
+                      Repository<span className="sr-only"> (opens in new tab)</span>
+                    </a>
+                  )}
+                  {p.live && (
+                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-lamp hover:text-lamp">
+                      Live site<span className="sr-only"> (opens in new tab)</span>
+                    </a>
+                  )}
+                </p>
               )}
-              {p.live && (
-                <a href={p.live} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-lamp hover:text-lamp">
-                  Live site<span className="sr-only"> (opens in new tab)</span>
-                </a>
-              )}
-            </p>
-          )}
+            </div>
+          </div>
         </div>
       </dialog>
     </>

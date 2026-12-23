@@ -74,6 +74,8 @@ export type Project = {
   title: string;
   category: string;
   screenshot: string;
+  /** Extra screens for the case-study gallery; the first one shown is `screenshot`. */
+  screenshots?: Img[];
   short: string;
   description: string;
   problem: string;
@@ -91,6 +93,10 @@ export const PROJECTS: Project[] = [
     title: "Sistem Informasi Laundry Berkah",
     category: "Web App",
     screenshot: "/assets/Laundry/home.jpeg",
+    screenshots: [
+      { src: "/assets/Laundry/dashboardadmin.jpeg", alt: "Admin dashboard" },
+      { src: "/assets/Laundry/dashboardpelanggan.jpeg", alt: "Customer dashboard" },
+    ],
     short: "Digitizing the laundry ordering process",
     description:
       "A web-based laundry management system developed for Laundry Berkah in Amplas, Medan. It is designed to streamline transaction management, the recording of customer orders, and the monitoring of laundry status, with the goal of enhancing operational business efficiency.",
