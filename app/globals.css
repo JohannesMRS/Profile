@@ -1,7 +1,7 @@
 /* Hallmark · checked: 2026-12-17 · genre: atmospheric (inferred)
  * floor: 0 FAIL · fixed: 11 (10a, 19, 34, 38i, 48, 54, 58, 63, 67, 11, 29) · structural: 0 printed
  * built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · waive 26b · no form controls and no disabled state anywhere on the page · a portfolio with links and dialog buttons only, nothing that can be disabled */
+/* Hallmark · waive 26b · the page has no form and no disabled button · its project dialogs and photo galleries only open, close and move between photos, so nothing is ever disabled */
 /* Hallmark · dismissed 28a · the lazy images are gallery thumbnails below the fold and a closed dialog's screenshot; the LCP is the hero name, measured at 0.9s */
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
@@ -115,6 +115,6 @@ body {
   box-shadow: inset 0 0 120px var(--color-shade);
 }
 .polaroid { transition: box-shadow var(--dur-micro) var(--ease-out), scale var(--dur-micro) var(--ease-out); }
-.polaroid:hover { scale: 1.03; }
+@media (hover: hover) { .polaroid:hover { scale: 1.03; } }
 .pin { background: radial-gradient(circle at 35% 35%, var(--color-lamp), var(--color-lamp-dim) 75%); }
 @media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } .polaroid:hover { scale: none; } }

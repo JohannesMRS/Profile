@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
       "A web-based laundry management system developed for Laundry Berkah in Amplas, Medan. It is designed to streamline transaction management, the recording of customer orders, and the monitoring of laundry status, with the goal of enhancing operational business efficiency.",
     problem: "Customers located far away find it difficult to visit in person.",
     solution: "Developing a system with tracking and payment features.",
-    features: ["Automatic calculation based on laundry weight", "Location tracking", "Shipmen tracking"],
+    features: ["Automatic calculation based on laundry weight", "Location tracking", "Shipment tracking"],
     tech: ["Laravel", "Tailwind CSS", "JavaScript", "PostgreSQL", "Leaflet", "Google Maps"],
     challenges: "-",
     contribution: "Setting up the database, building business logic, and creating relationships between models.",
@@ -163,7 +163,7 @@ export const ORGANIZATIONS = [
     period: "2024 – 2025",
     description: ORG_DESC,
     images: [
-      { src: "/assets/organizations/2024.jpeg", alt: "INTERNAL DIVISION" },
+      { src: "/assets/organizations/2024.jpeg", alt: "Internal Division" },
       { src: "/assets/organizations/2024(2).jpg", alt: "Grand Deliberation" },
       { src: "/assets/organizations/2024(3).jpg", alt: "MI Goes To School (Introduction to Information Management at SMKN 16 Medan)" },
       { src: "/assets/organizations/2024(4).jpg", alt: "Mi Care & Share (Visiting an orphanage)" },
@@ -175,9 +175,9 @@ export const ORGANIZATIONS = [
     period: "2025 – 2026",
     description: ORG_DESC,
     images: [
-      { src: "/assets/organizations/2025.jpeg", alt: "INTERNAL DIVISION" },
-      { src: "/assets/organizations/2025(3).jpg", alt: "CONVERGENCE CABINET" },
-      { src: "/assets/organizations/2025(4).jpg", alt: "MI Kindess Day (Visiting an orphanage)" },
+      { src: "/assets/organizations/2025.jpeg", alt: "Internal Division" },
+      { src: "/assets/organizations/2025(3).jpg", alt: "Convergence Cabinet" },
+      { src: "/assets/organizations/2025(4).jpg", alt: "MI Kindness Day (Visiting an orphanage)" },
     ] as Img[],
   },
 ];

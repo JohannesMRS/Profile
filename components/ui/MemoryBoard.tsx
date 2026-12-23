@@ -100,10 +100,10 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
         }}
         className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-bg/95 p-0 text-fg backdrop:bg-bg/80"
       >
-        <div className="flex h-full flex-col gap-4 p-3 sm:gap-5 sm:p-8">
+        <div className="flex h-full flex-col gap-4 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:gap-5 sm:p-8">
           <header className="flex items-start justify-between gap-4 px-2">
             <div>
-              <h2 className="font-display text-3xl leading-tight sm:text-4xl">{title}</h2>
+              <h2 className="font-display text-3xl leading-tight text-balance sm:text-4xl">{title}</h2>
               <p className="mt-1 text-sm text-muted">
                 {n} photos. Drag them around, or tap one to enlarge.
               </p>
@@ -136,7 +136,7 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
                     onPointerUp={onUp}
                     onPointerCancel={() => (drag.current = null)}
                     onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpen(i))}
-                    className="polaroid relative block w-full touch-pan-y cursor-grab bg-paper p-2 pb-0 text-left shadow-[0_10px_24px_var(--color-shade)] active:cursor-grabbing sm:p-2.5 sm:pb-0"
+                    className="polaroid relative block w-full select-none touch-pan-y cursor-grab bg-paper p-2 pb-0 text-left shadow-[0_10px_24px_var(--color-shade)] active:cursor-grabbing sm:p-2.5 sm:pb-0"
                   >
                     <span aria-hidden="true" className="pin absolute -top-2 left-1/2 size-4 -translate-x-1/2 rounded-full shadow-[0_3px_4px_var(--color-shade)]" />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -173,10 +173,10 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
               className="max-h-[65dvh] w-auto max-w-full -rotate-1 bg-paper object-contain p-3 shadow-2xl sm:max-h-[80dvh] sm:max-w-[65vw]"
             />
             <div className="flex w-full max-w-xs flex-col gap-4">
-              <p className="text-sm tabular-nums text-muted">
+              <p className="text-sm tabular-nums text-muted" aria-live="polite">
                 {period}, {open! + 1}/{n}
               </p>
-              <h3 className="font-display text-3xl leading-tight">{shown.alt}</h3>
+              <h3 className="font-display text-3xl leading-tight text-balance break-words">{shown.alt}</h3>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => setOpen((open! - 1 + n) % n)} className="min-h-11 rounded-full border border-line px-4 text-sm hover:border-lamp hover:text-lamp">
                   Previous

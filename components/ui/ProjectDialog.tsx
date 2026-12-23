@@ -58,11 +58,11 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
       >
         <div className="grid md:h-full md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           {/* Screens: stays put on desktop while the case study scrolls beside it */}
-          <div className="relative flex flex-col gap-3 bg-bg p-3 pt-16 md:min-h-0 md:gap-4 md:p-6">
+          <div className="relative flex flex-col gap-3 bg-bg p-3 pt-[calc(4rem+env(safe-area-inset-top))] md:min-h-0 md:gap-4 md:p-6">
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              className="absolute right-3 top-3 min-h-11 rounded-full border border-line bg-surface px-4 text-sm hover:border-lamp hover:text-lamp md:hidden"
+              className="absolute right-3 top-[calc(0.75rem+env(safe-area-inset-top))] min-h-11 rounded-full border border-line bg-surface px-4 text-sm hover:border-lamp hover:text-lamp md:hidden"
             >
               Close
             </button>
@@ -105,9 +105,9 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
                 Close
               </button>
             </div>
-            <div className="p-6 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:p-8">
+            <div className="p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:p-8">
               <p className="mb-3 text-sm text-muted md:hidden">{p.category}</p>
-              <h3 id={`p-${index}`} className="font-display text-4xl leading-none md:text-5xl">
+              <h3 id={`p-${index}`} className="font-display text-4xl leading-none text-balance md:text-5xl">
                 {p.title}
               </h3>
               <p className="mt-6 max-w-[65ch] text-muted">{p.description}</p>
