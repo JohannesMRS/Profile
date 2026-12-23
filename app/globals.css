@@ -105,15 +105,6 @@ body {
 @keyframes stage-in { from { opacity: 0; } }
 @media (max-width: 767px) { .stage { opacity: 0.45; } }
 
-/* Organization memory ring (components/ui/MemoryArc.tsx) */
-.memory-ring {
-  --w: clamp(200px, 58vw, 340px);
-  transition: transform var(--dur-reveal) var(--ease-out);
-}
-@media (prefers-reduced-motion: reduce) {
-  .memory-ring { transition: none; }
-}
-
 /* Organization corkboard (components/ui/MemoryBoard.tsx) */
 .cork {
   background-color: var(--color-cork);
