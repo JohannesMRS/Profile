@@ -2,8 +2,8 @@
 
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { MathUtils, type MeshStandardMaterial, type PointLight, type SpotLight, Object3D } from "three";
-import { scrollState } from "@/lib/scroll-store";
+import { Color, MathUtils, type MeshStandardMaterial, type PointLight, type SpotLight, Object3D } from "three";
+import { scrollState, themeState } from "@/lib/scroll-store";
 
 import { C } from "./objects/shared";
 import Notebook from "./objects/Notebook";
@@ -36,7 +36,8 @@ function Lamp({ shadows }: { shadows: boolean }) {
     const out = MathUtils.clamp(scrollState.section - 6.3, 0, 0.7) / 0.7; // 0..1 into Contact
     const want = scrollState.reducedMotion ? 1 - out : boot * (1 - out * 0.92);
     power.current = MathUtils.damp(power.current, want, 10, delta);
-    const p = power.current;
+    // In daylight the desk lamp is mostly off; the window does the work.
+    const p = power.current * (1 - 0.85 * themeState.light);
     if (spot.current) spot.current.intensity = 6 * p;
     if (bounce.current) bounce.current.intensity = 0.9 * p;
     if (bulb.current) bulb.current.intensity = 0.6 * p;
@@ -101,19 +102,40 @@ function Mug() {
   );
 }
 
+const WALL_NIGHT = new Color(C.wall);
+const WALL_DAY = new Color("#cbbca6");
+const WOOD_NIGHT = new Color(C.wood);
+const WOOD_DAY = new Color("#b8976c");
+
+/**
+ * Wall and desk top: near-black plaster and dark walnut at night, warm plaster and
+ * light oak in daylight, so dark display type over the desk still reads.
+ */
+function Room() {
+  const wall = useRef<MeshStandardMaterial>(null);
+  const top = useRef<MeshStandardMaterial>(null);
+  useFrame(() => {
+    wall.current?.color.lerpColors(WALL_NIGHT, WALL_DAY, themeState.light);
+    top.current?.color.lerpColors(WOOD_NIGHT, WOOD_DAY, themeState.light);
+  });
+  return (
+    <>
+      <mesh position={[0, -0.03, 0]} receiveShadow>
+        <boxGeometry args={[3.2, 0.06, 1.5]} />
+        <meshStandardMaterial ref={top} color={C.wood} roughness={0.75} />
+      </mesh>
+      <mesh position={[0, 1, -0.76]} receiveShadow>
+        <planeGeometry args={[8, 4]} />
+        <meshStandardMaterial ref={wall} color={C.wall} roughness={1} />
+      </mesh>
+    </>
+  );
+}
+
 export default function Desk({ shadows }: { shadows: boolean }) {
   return (
     <group>
-      {/* desk top */}
-      <mesh position={[0, -0.03, 0]} receiveShadow>
-        <boxGeometry args={[3.2, 0.06, 1.5]} />
-        <meshStandardMaterial color={C.wood} roughness={0.75} />
-      </mesh>
-      {/* wall */}
-      <mesh position={[0, 1, -0.76]} receiveShadow>
-        <planeGeometry args={[8, 4]} />
-        <meshStandardMaterial color={C.wall} roughness={1} />
-      </mesh>
+      <Room />
       <Lamp shadows={shadows} />
       <Notebook />
       <Keyboard />

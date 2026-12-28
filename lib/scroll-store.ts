@@ -49,3 +49,9 @@ export const uiState = {
 
 /** 3D -> DOM: the monitor asks the matching ProjectDialog to open. */
 export const OPEN_PROJECT = "workshop:open-project";
+
+/**
+ * Light/dark for the 3D scene. `target` is written by lib/theme.ts; `light`
+ * eases toward it inside useFrame (0 = night lamp, 1 = daylight).
+ */
+export const themeState = { light: 0, target: 0 };

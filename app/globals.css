@@ -1,4 +1,4 @@
-/* Hallmark · checked: 2026-12-17 · genre: atmospheric (inferred)
+/* Hallmark · checked: 2026-12-28 · genre: atmospheric (inferred) · themes: night (default dark) + daylight (light)
  * floor: 0 FAIL · fixed: 11 (10a, 19, 34, 38i, 48, 54, 58, 63, 67, 11, 29) · structural: 0 printed
  * built: the project · redesign: polish · v2.0.0 */
 /* Hallmark · waive 26b · the page has no form and no disabled button · its project dialogs and photo galleries only open, close and move between photos, so nothing is ever disabled */
@@ -20,6 +20,8 @@
   --color-cork-frame: #2b1f14;
   --color-paper: #f4efe6;
   --color-ink: #2a2018;
+  /* cork looks the same in both themes, so its shadow stays neutral black */
+  --color-cork-shadow: rgb(0 0 0 / 0.6);
   --font-display: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -31,6 +33,26 @@
   --dur-reveal: 900ms;
   color-scheme: dark;
 }
+
+/*
+ * Light mode, "daylight at the desk". Set on <html data-theme> before first paint
+ * (app/layout.tsx). Amber is darkened so it still reads as text on paper (5:1+).
+ * Cork, paper and ink keep their values: the board is light in both modes.
+ */
+html[data-theme="light"] {
+  --color-bg: #f2ece2;
+  --color-surface: #e8e0d3;
+  --color-line: #cfc4b4;
+  --color-fg: #1c1814;
+  --color-muted: #5e554b;
+  --color-lamp: #8a4f00;
+  --color-lamp-dim: #c98a2e;
+  --color-shade: rgb(60 40 20 / 0.18);
+  color-scheme: light;
+}
+/* The difference blend that keeps the nav legible over the dark scene would wash it out on paper. */
+html[data-theme="light"] .site-header { mix-blend-mode: normal; }
+html[data-theme="light"] .grain { mix-blend-mode: multiply; }
 
 html {
   background: var(--color-bg);
@@ -109,10 +131,10 @@ body {
 .cork {
   background-color: var(--color-cork);
   background-image:
-    radial-gradient(var(--color-shade) 1px, transparent 1.5px),
+    radial-gradient(var(--color-cork-shadow) 1px, transparent 1.5px),
     radial-gradient(ellipse at 50% 15%, color-mix(in srgb, var(--color-lamp) 22%, transparent), transparent 60%);
   background-size: 7px 7px, 100% 100%;
-  box-shadow: inset 0 0 120px var(--color-shade);
+  box-shadow: inset 0 0 120px var(--color-cork-shadow);
 }
 .polaroid { transition: box-shadow var(--dur-micro) var(--ease-out), scale var(--dur-micro) var(--ease-out); }
 @media (hover: hover) { .polaroid:hover { scale: 1.03; } }

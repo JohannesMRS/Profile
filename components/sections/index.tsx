@@ -110,7 +110,7 @@ export function Organization() {
               images={o.images}
               title={{ en: `${o.role.en}, ${o.period}`, id: `${o.role.id}, ${o.period}` }}
               period={o.period}
-              className={`aspect-[4/5] w-40 border-[6px] border-b-[22px] border-fg/90 shadow-2xl ${i % 2 ? "rotate-2" : "-rotate-2"}`}
+              className={`aspect-[4/5] w-40 border-[6px] border-b-[22px] border-paper shadow-2xl ${i % 2 ? "rotate-2" : "-rotate-2"}`}
             />
             <div>
               <p className="text-xs tabular-nums text-lamp">{o.period}</p>

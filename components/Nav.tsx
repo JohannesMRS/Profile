@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { NAV, type SectionId } from "@/lib/data";
 import { setLang, useLang } from "@/lib/i18n";
+import { applyTheme, followSystemTheme, useTheme } from "@/lib/theme";
 import { measureSections } from "@/lib/scroll-store";
 import T from "./ui/T";
 
@@ -28,6 +29,35 @@ function LangSwitch({ className = "" }: { className?: string }) {
       <span className="[:root:not(:lang(id))_&]:text-fg">EN</span>
       <span aria-hidden="true">/</span>
       <span className="[:root:lang(id)_&]:text-fg">ID</span>
+    </button>
+  );
+}
+
+/**
+ * Light mode toggle (a pressed/unpressed switch). Which icon shows is decided by CSS on
+ * <html data-theme>, so it is right before hydration; aria-pressed follows after.
+ */
+function ThemeSwitch() {
+  const lang = useLang();
+  const theme = useTheme();
+  useEffect(followSystemTheme, []);
+  return (
+    <button
+      type="button"
+      aria-pressed={theme === "light"}
+      aria-label={lang === "id" ? "Mode terang" : "Light mode"}
+      onClick={() => applyTheme(theme === "light" ? "dark" : "light", true)}
+      className="inline-flex size-11 items-center justify-center text-muted hover:text-fg"
+    >
+      {/* moon: shown in light mode (switch back to night) */}
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="hidden size-4 [:root[data-theme=light]_&]:block" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+      </svg>
+      {/* sun: shown in dark mode */}
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 [:root[data-theme=light]_&]:hidden" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+      </svg>
     </button>
   );
 }
@@ -95,11 +125,12 @@ export default function Nav() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 lg:gap-4">
           <span className="hidden lg:block text-xs tabular-nums text-muted" aria-hidden="true">
             {String(index + 1).padStart(2, "0")} / {String(NAV.length).padStart(2, "0")}
           </span>
           <LangSwitch />
+          <ThemeSwitch />
 
         <button
           type="button"
