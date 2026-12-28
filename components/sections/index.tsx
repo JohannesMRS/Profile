@@ -24,7 +24,9 @@ export function Hero() {
           <T v={{ en: "Web developer from Medan who breaks every problem into small, honest pieces.", id: "Web developer dari Medan yang memecah setiap masalah menjadi bagian kecil yang jujur." }} />
         </p>
         <a data-intro style={{ "--i": 3 } as React.CSSProperties} href="#skills" className="group inline-flex min-h-11 items-center gap-3 text-xs">
-          <span className="border-b border-lamp pb-0.5 transition-colors duration-[var(--dur-micro)] group-hover:text-lamp"><T v={{ en: "Turn on the lamp", id: "Nyalakan lampunya" }} /></span>
+          <span className="border-b border-lamp pb-0.5 transition-colors duration-[var(--dur-micro)] group-hover:text-lamp">{/* By day the lamp is already off, so the call points at the next desk object instead. Chosen by CSS on <html data-theme>. */}
+            <span className="[:root[data-theme=light]_&]:hidden"><T v={{ en: "Turn on the lamp", id: "Nyalakan lampunya" }} /></span>
+            <span className="hidden [:root[data-theme=light]_&]:inline"><T v={{ en: "Open the notebook", id: "Buka catatannya" }} /></span></span>
         </a>
       </div>
     </section>
