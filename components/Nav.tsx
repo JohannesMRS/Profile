@@ -43,7 +43,7 @@ function LangSwitch() {
                 ScrollTrigger.refresh();
               });
             }}
-            className={`min-h-9 min-w-10 rounded-full px-3 text-xs text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg ${l.on}`}
+            className={`min-h-11 min-w-11 rounded-full px-3 text-xs text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg ${l.on}`}
           >
             {l.label}
           </button>
