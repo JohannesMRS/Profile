@@ -39,7 +39,7 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
         <span className="text-xs text-muted tabular-nums">{n}</span>
         <span>
           <span className="block font-display text-[clamp(2rem,5vw,4rem)] leading-none tracking-[-0.02em] transition-[color,transform] duration-500 ease-[var(--ease-out)] group-hover:translate-x-3 group-hover:text-lamp">
-            {p.title}
+            <span translate="no">{p.title}</span>
           </span>
           <span className="mt-3 block text-sm text-muted"><T v={p.short} /></span>
         </span>
@@ -111,7 +111,7 @@ export default function ProjectDialog({ p, index }: { p: Project; index: number 
             <div className="p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:p-8">
               <p className="mb-3 text-sm text-muted md:hidden"><T v={p.category} /></p>
               <h3 id={`p-${index}`} className="font-display text-4xl leading-none text-balance md:text-5xl">
-                {p.title}
+                <span translate="no">{p.title}</span>
               </h3>
               <p className="mt-6 max-w-[65ch] text-muted"><T v={p.description} /></p>
 

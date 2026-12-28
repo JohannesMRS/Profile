@@ -11,7 +11,7 @@ const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel
 export function Hero() {
   return (
     <section id="home" tabIndex={-1} aria-labelledby="home-title" className="relative flex min-h-dvh flex-col justify-end px-5 md:px-10 pb-14 pt-28">
-      <h1 id="home-title" className="font-display leading-[0.82] tracking-[-0.045em]">
+      <h1 id="home-title" translate="no" className="font-display leading-[0.82] tracking-[-0.045em]">
         <span data-intro style={{ "--i": 0 } as React.CSSProperties} data-speed="0.75" className="block text-[clamp(4.5rem,17vw,17rem)]">
           Johannes
         </span>
@@ -201,7 +201,7 @@ export function Contact() {
             href={email.href}
             className="mt-10 inline-block break-all font-display text-[clamp(1.5rem,3.5vw,2.75rem)] underline decoration-lamp decoration-1 underline-offset-8 transition-colors hover:text-lamp"
           >
-            {email.text}
+            <span translate="no">{email.text}</span>
           </a>
         )}
       </div>
@@ -216,7 +216,7 @@ export function Contact() {
             </li>
           ))}
         </ul>
-        <p className="text-muted">© {new Date().getFullYear()} Johannes Mario Rafael Sibarani, Medan</p>
+        <p className="text-muted">© {new Date().getFullYear()} <span translate="no">Johannes Mario Rafael Sibarani</span>, Medan</p>
       </div>
     </footer>
   );

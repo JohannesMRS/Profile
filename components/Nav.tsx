@@ -23,12 +23,12 @@ function LangSwitch({ className = "" }: { className?: string }) {
           ScrollTrigger.refresh();
         });
       }}
-      aria-label={next === "id" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}
       className={`inline-flex min-h-11 items-center gap-1.5 px-2 text-xs text-muted hover:text-fg ${className}`}
     >
       <span className="[:root:not(:lang(id))_&]:text-fg">EN</span>
       <span aria-hidden="true">/</span>
       <span className="[:root:lang(id)_&]:text-fg">ID</span>
+      <span className="sr-only">{next === "id" ? ", ganti ke Bahasa Indonesia" : ", switch to English"}</span>
     </button>
   );
 }
@@ -101,7 +101,7 @@ export default function Nav() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-30 h-24 bg-gradient-to-b from-bg via-bg/80 to-transparent" />
     <header className="site-header fixed inset-x-0 top-0 z-40 mix-blend-difference text-fg">
       <div className="flex items-center justify-between px-5 md:px-10 h-16">
-        <a href="#home" className="inline-flex min-h-11 items-center text-xs">
+        <a href="#home" className="inline-flex min-h-11 items-center text-xs" translate="no">
           JMRS<span className="text-lamp">.</span>
         </a>
 
