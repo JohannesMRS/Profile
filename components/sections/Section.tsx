@@ -55,7 +55,7 @@ export function Title({ id, children }: { id: string; children: Text }) {
     <h2
       id={`${id}-title`}
       data-reveal
-      className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.92] tracking-[-0.03em] text-balance"
+      className="over-scene font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.92] tracking-[-0.03em] text-balance"
     >
       <T v={children} />
     </h2>

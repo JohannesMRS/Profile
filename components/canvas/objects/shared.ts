@@ -13,6 +13,16 @@ export const C = {
   lamp: "#ffb547",
 };
 
+/** Shared surface finishes, so every object reads as a real material, not a flat colour. */
+export const FINISH = {
+  /** matte black powder coat: lamp, brackets */
+  powder: { color: "#1d1b19", metalness: 0.35, roughness: 0.42 },
+  /** satin plastic: monitor, keyboard case */
+  plastic: { color: "#151413", metalness: 0.05, roughness: 0.38 },
+  /** brushed aluminium: monitor stand */
+  alu: { color: "#8c8884", metalness: 0.9, roughness: 0.32 },
+} as const;
+
 /** NAV indices, so objects know which section is "theirs". */
 export const SEC = { home: 0, skills: 1, stack: 2, projects: 3, organization: 4, achievements: 5, about: 6, contact: 7 };
 

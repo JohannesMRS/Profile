@@ -2,9 +2,10 @@
 
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { RoundedBox, RoundedBoxGeometry } from "@react-three/drei";
 import { Color, type InstancedMesh, MathUtils, Object3D } from "three";
 import { scrollState } from "@/lib/scroll-store";
-import { C, focusOf, SEC } from "./shared";
+import { C, FINISH, focusOf, SEC } from "./shared";
 
 const COLS = 12;
 const ROWS = 4;
@@ -60,10 +61,9 @@ export default function Keyboard() {
 
   return (
     <group position={[0.05, 0, 0.25]} rotation={[0, -0.08, 0]}>
-      <mesh position={[0, 0.01, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.58, 0.02, 0.22]} />
-        <meshStandardMaterial color={C.metal} roughness={0.55} metalness={0.3} />
-      </mesh>
+      <RoundedBox args={[0.58, 0.02, 0.22]} radius={0.007} smoothness={3} position={[0, 0.01, 0]} castShadow receiveShadow>
+        <meshStandardMaterial {...FINISH.plastic} />
+      </RoundedBox>
       <instancedMesh
         ref={mesh}
         args={[undefined, undefined, count]}
@@ -75,8 +75,9 @@ export default function Keyboard() {
         }}
         onPointerOut={() => (hovered.current = -1)}
       >
-        <boxGeometry args={[0.038, 0.018, 0.038]} />
-        <meshStandardMaterial roughness={0.6} />
+        {/* rounded PBT-style caps: slightly textured, never glossy */}
+        <RoundedBoxGeometry args={[0.038, 0.018, 0.038]} radius={0.005} smoothness={2} />
+        <meshStandardMaterial roughness={0.55} />
       </instancedMesh>
     </group>
   );

@@ -2,11 +2,11 @@
 
 import { Suspense, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
+import { RoundedBox, useTexture } from "@react-three/drei";
 import { type MeshBasicMaterial, MathUtils, SRGBColorSpace } from "three";
 import { PROJECTS } from "@/lib/data";
 import { OPEN_PROJECT, scrollState, uiState } from "@/lib/scroll-store";
-import { C, cover, focusOf, SEC, setCursor } from "./shared";
+import { cover, FINISH, focusOf, SEC, setCursor } from "./shared";
 
 const SCREEN: [number, number] = [0.86, 0.48];
 const URLS = PROJECTS.map((_, i) => `/textures/project-${i}.webp`);
@@ -69,17 +69,21 @@ function Screen() {
 export default function Monitor() {
   return (
     <group position={[0, 0, -0.42]}>
-      <mesh position={[0, 0.01, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.26, 0.02, 0.18]} />
-        <meshStandardMaterial color={C.metal} metalness={0.5} roughness={0.4} />
-      </mesh>
-      <mesh position={[0, 0.16, -0.02]} castShadow>
-        <boxGeometry args={[0.05, 0.3, 0.03]} />
-        <meshStandardMaterial color={C.metal} metalness={0.5} roughness={0.4} />
-      </mesh>
-      <mesh position={[0, 0.45, 0]} castShadow>
-        <boxGeometry args={[0.9, 0.52, 0.03]} />
-        <meshStandardMaterial color="#0f0d0c" roughness={0.4} />
+      {/* brushed aluminium foot and neck */}
+      <RoundedBox args={[0.26, 0.014, 0.18]} radius={0.006} smoothness={3} position={[0, 0.007, 0]} castShadow receiveShadow>
+        <meshStandardMaterial {...FINISH.alu} />
+      </RoundedBox>
+      <RoundedBox args={[0.05, 0.3, 0.022]} radius={0.008} smoothness={3} position={[0, 0.16, -0.025]} castShadow>
+        <meshStandardMaterial {...FINISH.alu} />
+      </RoundedBox>
+      {/* satin plastic body with softened corners */}
+      <RoundedBox args={[0.9, 0.52, 0.03]} radius={0.012} smoothness={4} position={[0, 0.45, 0]} castShadow>
+        <meshStandardMaterial {...FINISH.plastic} />
+      </RoundedBox>
+      {/* glass over the panel: a faint reflection of the room, like a real screen */}
+      <mesh position={[0, 0.45, 0.0168]}>
+        <planeGeometry args={[0.875, 0.495]} />
+        <meshStandardMaterial color="#000000" transparent opacity={0.12} roughness={0.06} metalness={0} envMapIntensity={1.4} depthWrite={false} />
       </mesh>
       <Suspense
         fallback={

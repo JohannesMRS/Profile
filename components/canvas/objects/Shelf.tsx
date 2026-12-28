@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
+import { RoundedBox } from "@react-three/drei";
+import { woodTextures } from "../textures";
 import { useFrame } from "@react-three/fiber";
 import { type Group, MathUtils, type MeshStandardMaterial } from "three";
 import { ACHIEVEMENTS } from "@/lib/data";
 import { scrollState } from "@/lib/scroll-store";
-import { C, focusOf, SEC } from "./shared";
+import { C, FINISH, focusOf, SEC } from "./shared";
 
 /** Wall shelf with one medal per achievement. Medals spin up while Achievements is in focus. */
 export default function Shelf() {
@@ -13,6 +15,7 @@ export default function Shelf() {
   const mats = useRef<(MeshStandardMaterial | null)[]>([]);
   const spin = useRef(0);
   const n = ACHIEVEMENTS.length;
+  const wood = useMemo(woodTextures, []);
 
   useFrame((state, delta) => {
     const f = focusOf(SEC.achievements);
@@ -29,15 +32,14 @@ export default function Shelf() {
 
   return (
     <group position={[1.0, 1.18, -0.64]}>
-      <mesh castShadow receiveShadow>
-        <boxGeometry args={[0.72, 0.025, 0.2]} />
-        <meshStandardMaterial color={C.woodDark} roughness={0.8} />
-      </mesh>
+      <RoundedBox args={[0.72, 0.025, 0.2]} radius={0.006} smoothness={3} castShadow receiveShadow>
+        <meshStandardMaterial color="#6e5a48" map={wood.map} roughnessMap={wood.roughnessMap} roughness={0.8} />
+      </RoundedBox>
       {/* brackets */}
       {[-0.28, 0.28].map((x) => (
         <mesh key={x} position={[x, -0.05, -0.06]}>
           <boxGeometry args={[0.015, 0.08, 0.08]} />
-          <meshStandardMaterial color={C.metal} metalness={0.6} roughness={0.4} />
+          <meshStandardMaterial {...FINISH.powder} />
         </mesh>
       ))}
       {ACHIEVEMENTS.map((a, i) => (

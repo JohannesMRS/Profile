@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
+import { RoundedBox, useTexture } from "@react-three/drei";
+import { corkTexture } from "../textures";
 import { type Group, MathUtils, SRGBColorSpace } from "three";
 import { scrollState } from "@/lib/scroll-store";
 import { C, cover } from "./shared";
@@ -72,17 +73,17 @@ function Polaroids() {
 }
 
 export default function Corkboard() {
+  const cork = useMemo(corkTexture, []);
   return (
     <group position={[-1.0, 0.9, -0.735]}>
       <mesh receiveShadow>
         <boxGeometry args={[0.7, 0.48, 0.02]} />
-        <meshStandardMaterial color={C.cork} roughness={1} />
+        <meshStandardMaterial color="#c8b49c" map={cork} roughness={1} />
       </mesh>
       {/* frame */}
-      <mesh position={[0, 0, -0.002]}>
-        <boxGeometry args={[0.74, 0.52, 0.018]} />
-        <meshStandardMaterial color={C.woodDark} roughness={0.7} />
-      </mesh>
+      <RoundedBox args={[0.74, 0.52, 0.018]} radius={0.005} smoothness={3} position={[0, 0, -0.002]} castShadow>
+        <meshStandardMaterial color={C.woodDark} roughness={0.6} />
+      </RoundedBox>
       <Suspense fallback={null}>
         <Polaroids />
       </Suspense>

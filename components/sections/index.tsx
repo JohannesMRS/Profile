@@ -11,7 +11,9 @@ const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel
 export function Hero() {
   return (
     <section id="home" tabIndex={-1} aria-labelledby="home-title" className="relative flex min-h-dvh flex-col justify-end px-5 md:px-10 pb-14 pt-28">
-      <h1 id="home-title" translate="no" className="font-display leading-[0.82] tracking-[-0.045em]">
+      {/* Scrim: the name sits over the monitor, so fade the scene out under the type (both themes). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg from-5% via-bg/65 via-50% to-transparent to-85%" />
+      <h1 id="home-title" translate="no" className="over-scene relative font-display leading-[0.82] tracking-[-0.045em]">
         <span data-intro style={{ "--i": 0 } as React.CSSProperties} data-speed="0.75" className="block text-[clamp(4.5rem,17vw,17rem)]">
           Johannes
         </span>
@@ -19,8 +21,8 @@ export function Hero() {
           Sibarani<span className="text-lamp">.</span>
         </span>
       </h1>
-      <div className="mt-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-        <p data-intro style={{ "--i": 2 } as React.CSSProperties} className="max-w-[44ch] text-muted">
+      <div className="relative mt-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+        <p data-intro style={{ "--i": 2 } as React.CSSProperties} className="over-scene max-w-[44ch] text-muted">
           <T v={{ en: "Web developer from Medan who breaks every problem into small, honest pieces.", id: "Web developer dari Medan yang memecah setiap masalah menjadi bagian kecil yang jujur." }} />
         </p>
         <a data-intro style={{ "--i": 3 } as React.CSSProperties} href="#skills" className="group inline-flex min-h-11 items-center gap-3 text-xs">
@@ -190,8 +192,10 @@ export function Contact() {
   const email = CONTACT.find((c) => c.href.startsWith("mailto:"));
   return (
     <footer id="contact" tabIndex={-1} aria-labelledby="contact-title" className="relative z-10 flex min-h-dvh flex-col justify-between px-5 md:px-10 pt-40 pb-10">
-      <div>
-        <h2 id="contact-title" data-reveal className="font-display italic text-[clamp(3.5rem,13vw,13rem)] leading-[0.85] tracking-[-0.045em]">
+      {/* Scrim behind the headline and email, which sit over the monitor at this stop. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[75%] bg-gradient-to-b from-bg/90 via-bg/70 via-50% to-transparent" />
+      <div className="relative">
+        <h2 id="contact-title" data-reveal className="over-scene font-display italic text-[clamp(3.5rem,13vw,13rem)] leading-[0.85] tracking-[-0.045em]">
           <T v={{ en: "Let's talk", id: "Mari ngobrol" }} />
           <span className="text-lamp">.</span>
         </h2>
@@ -199,13 +203,13 @@ export function Contact() {
           <a
             data-reveal
             href={email.href}
-            className="mt-10 inline-block break-all font-display text-[clamp(1.5rem,3.5vw,2.75rem)] underline decoration-lamp decoration-1 underline-offset-8 transition-colors hover:text-lamp"
+            className="over-scene mt-10 inline-block break-all font-display text-[clamp(1.5rem,3.5vw,2.75rem)] underline decoration-lamp decoration-1 underline-offset-8 transition-colors hover:text-lamp"
           >
             <span translate="no">{email.text}</span>
           </a>
         )}
       </div>
-      <div className="mt-24 flex flex-col gap-6 border-t border-line pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative mt-24 flex flex-col gap-6 border-t border-line pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
         <ul className="flex flex-wrap gap-x-8 gap-y-2">
           {CONTACT.filter((c) => !c.href.startsWith("mailto:")).map((c) => (
             <li key={c.label}>

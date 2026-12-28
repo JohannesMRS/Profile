@@ -144,3 +144,10 @@ body {
 /* Language switch (components/ui/T.tsx): both languages are in the HTML, <html lang> picks one. */
 html:lang(id) [data-t="en"],
 html:not(:lang(id)) [data-t="id"] { display: none; }
+
+/*
+ * Display type over the 3D scene: a wide, faint halo in the page colour separates
+ * letters from busy scene detail. The heavy lifting is done by the scrims in Hero
+ * and Contact; this only softens what is left. Sized in em so it scales with the type.
+ */
+.over-scene { text-shadow: 0 0 0.4em color-mix(in srgb, var(--color-bg) 50%, transparent); }

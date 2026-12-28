@@ -2,12 +2,12 @@
 
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Color, MathUtils, type MeshStandardMaterial, type PointLight, type SpotLight, Object3D } from "three";
+import { Color, MathUtils, Vector2, type MeshStandardMaterial, type PointLight, type SpotLight, Object3D } from "three";
 import { RoundedBox } from "@react-three/drei";
 import { scrollState, themeState } from "@/lib/scroll-store";
 import { plasterTexture, woodTextures } from "./textures";
 
-import { C } from "./objects/shared";
+import { C, FINISH } from "./objects/shared";
 import Notebook from "./objects/Notebook";
 import Keyboard from "./objects/Keyboard";
 import Monitor from "./objects/Monitor";
@@ -51,22 +51,22 @@ function Lamp({ shadows }: { shadows: boolean }) {
       {/* base */}
       <mesh position={[0.82, 0.015, -0.42]} castShadow receiveShadow>
         <cylinderGeometry args={[0.11, 0.12, 0.03, 32]} />
-        <meshStandardMaterial color={C.metal} metalness={0.6} roughness={0.4} />
+        <meshStandardMaterial {...FINISH.powder} />
       </mesh>
       {/* lower arm */}
       <mesh position={[0.8, 0.32, -0.4]} rotation={[0, 0, 0.12]} castShadow>
         <cylinderGeometry args={[0.012, 0.012, 0.62, 12]} />
-        <meshStandardMaterial color={C.metal} metalness={0.6} roughness={0.4} />
+        <meshStandardMaterial {...FINISH.powder} />
       </mesh>
       {/* upper arm */}
       <mesh position={[0.7, 0.7, -0.34]} rotation={[0.3, 0, 1.0]} castShadow>
         <cylinderGeometry args={[0.012, 0.012, 0.3, 12]} />
-        <meshStandardMaterial color={C.metal} metalness={0.6} roughness={0.4} />
+        <meshStandardMaterial {...FINISH.powder} />
       </mesh>
       {/* shade, pointing down onto the desk */}
       <mesh position={LAMP_HEAD} rotation={[0.35, 0, 0.55]} castShadow>
         <coneGeometry args={[0.1, 0.14, 32, 1, true]} />
-        <meshStandardMaterial color={C.metal} metalness={0.5} roughness={0.45} side={2} />
+        <meshStandardMaterial {...FINISH.powder} side={2} />
       </mesh>
       {/* bulb */}
       <mesh position={[LAMP_HEAD[0] - 0.02, LAMP_HEAD[1] - 0.05, LAMP_HEAD[2] + 0.02]}>
@@ -96,11 +96,33 @@ function Lamp({ shadows }: { shadows: boolean }) {
 }
 
 function Mug() {
+  // Lathe profile: thick rim, straight wall, inner cavity, so it reads as a cup and not a cylinder.
+  const profile = useMemo(
+    () =>
+      [
+        [0, 0],
+        [0.04, 0],
+        [0.044, 0.004],
+        [0.045, 0.12],
+        [0.041, 0.12],
+        [0.039, 0.115],
+        [0.038, 0.01],
+        [0, 0.01],
+      ].map(([x, y]) => new Vector2(x, y)),
+    [],
+  );
   return (
-    <mesh position={[-0.35, 0.06, -0.3]} castShadow receiveShadow>
-      <cylinderGeometry args={[0.045, 0.04, 0.12, 24]} />
-      <meshStandardMaterial color="#2a2320" roughness={0.5} />
-    </mesh>
+    <group position={[-0.35, 0, -0.3]} rotation={[0, 0.6, 0]}>
+      <mesh castShadow receiveShadow>
+        <latheGeometry args={[profile, 40]} />
+        <meshStandardMaterial color="#2a2320" roughness={0.22} metalness={0} side={2} />
+      </mesh>
+      {/* handle */}
+      <mesh position={[0.047, 0.065, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <torusGeometry args={[0.028, 0.007, 12, 24, Math.PI]} />
+        <meshStandardMaterial color="#2a2320" roughness={0.22} />
+      </mesh>
+    </group>
   );
 }
 

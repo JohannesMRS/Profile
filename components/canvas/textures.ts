@@ -85,3 +85,27 @@ export function plasterTexture() {
   t.repeat.set(4, 2);
   return t;
 }
+
+/** Cork: dense granules of light and dark crumbs, the texture that makes it read as cork at all. */
+export function corkTexture() {
+  const t = make(
+    512,
+    512,
+    (g, r) => {
+      g.fillStyle = "#b08a62";
+      g.fillRect(0, 0, 512, 512);
+      const tones = ["#8a6440", "#c9a57c", "#6e4d2f", "#d8b88f"];
+      for (let i = 0; i < 26000; i++) {
+        g.fillStyle = tones[Math.floor(r() * tones.length)];
+        g.globalAlpha = 0.25 + r() * 0.5;
+        const s = 1 + r() * 2.5;
+        g.fillRect(r() * 512, r() * 512, s, s);
+      }
+      g.globalAlpha = 1;
+    },
+    23,
+  );
+  t.colorSpace = SRGBColorSpace;
+  t.repeat.set(1.4, 1);
+  return t;
+}

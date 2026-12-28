@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
+import { RoundedBox, useTexture } from "@react-three/drei";
 import { MathUtils, type MeshBasicMaterial, NearestFilter, SRGBColorSpace } from "three";
 import { uiState } from "@/lib/scroll-store";
 import { C, cover } from "./shared";
@@ -66,9 +66,13 @@ export default function PhotoFrame() {
   return (
     <group position={[1.05, 0, -0.18]} rotation={[0, -0.35, 0]}>
       <group position={[0, 0.14, 0]} rotation={[-0.12, 0, 0]}>
-        <mesh castShadow>
-          <boxGeometry args={[0.2, 0.26, 0.015]} />
-          <meshStandardMaterial color={C.woodDark} roughness={0.6} />
+        <RoundedBox args={[0.2, 0.26, 0.015]} radius={0.004} smoothness={3} castShadow>
+          <meshStandardMaterial color={C.woodDark} roughness={0.5} />
+        </RoundedBox>
+        {/* glass pane in front of the photo */}
+        <mesh position={[0, 0, 0.0105]}>
+          <planeGeometry args={PIC} />
+          <meshStandardMaterial color="#000000" transparent opacity={0.08} roughness={0.05} envMapIntensity={1.2} depthWrite={false} />
         </mesh>
         <group position={[0, 0, 0.008]}>
           <Suspense
