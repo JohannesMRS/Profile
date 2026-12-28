@@ -3,7 +3,9 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Color, MathUtils, type MeshStandardMaterial, type PointLight, type SpotLight, Object3D } from "three";
+import { RoundedBox } from "@react-three/drei";
 import { scrollState, themeState } from "@/lib/scroll-store";
+import { plasterTexture, woodTextures } from "./textures";
 
 import { C } from "./objects/shared";
 import Notebook from "./objects/Notebook";
@@ -104,8 +106,9 @@ function Mug() {
 
 const WALL_NIGHT = new Color(C.wall);
 const WALL_DAY = new Color("#cbbca6");
-const WOOD_NIGHT = new Color(C.wood);
-const WOOD_DAY = new Color("#b8976c");
+// Tints multiplied over the neutral oak texture: dark walnut at night, natural oak by day.
+const WOOD_NIGHT = new Color("#524847");
+const WOOD_DAY = new Color("#f2e9dd");
 
 /**
  * Wall and desk top: near-black plaster and dark walnut at night, warm plaster and
@@ -114,19 +117,21 @@ const WOOD_DAY = new Color("#b8976c");
 function Room() {
   const wall = useRef<MeshStandardMaterial>(null);
   const top = useRef<MeshStandardMaterial>(null);
+  const wood = useMemo(woodTextures, []);
+  const plaster = useMemo(plasterTexture, []);
   useFrame(() => {
     wall.current?.color.lerpColors(WALL_NIGHT, WALL_DAY, themeState.light);
     top.current?.color.lerpColors(WOOD_NIGHT, WOOD_DAY, themeState.light);
   });
   return (
     <>
-      <mesh position={[0, -0.03, 0]} receiveShadow>
-        <boxGeometry args={[3.2, 0.06, 1.5]} />
-        <meshStandardMaterial ref={top} color={C.wood} roughness={0.75} />
-      </mesh>
+      {/* Rounded edges: a perfectly sharp box edge is what reads as "CG" first. */}
+      <RoundedBox args={[3.2, 0.06, 1.5]} radius={0.012} smoothness={3} position={[0, -0.03, 0]} receiveShadow>
+        <meshStandardMaterial ref={top} color={WOOD_NIGHT} map={wood.map} roughnessMap={wood.roughnessMap} roughness={0.85} envMapIntensity={0.6} />
+      </RoundedBox>
       <mesh position={[0, 1, -0.76]} receiveShadow>
         <planeGeometry args={[8, 4]} />
-        <meshStandardMaterial ref={wall} color={C.wall} roughness={1} />
+        <meshStandardMaterial ref={wall} color={C.wall} map={plaster} roughness={1} envMapIntensity={0.4} />
       </mesh>
     </>
   );
