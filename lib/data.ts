@@ -90,34 +90,40 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    title: "Sistem Informasi Laundry Berkah",
-    category: "Web App",
-    screenshot: "/assets/Laundry/home.jpeg",
-    screenshots: [
-      { src: "/assets/Laundry/dashboardadmin.jpeg", alt: "Admin dashboard" },
-      { src: "/assets/Laundry/dashboardpelanggan.jpeg", alt: "Customer dashboard" },
-    ],
-    short: "Digitizing the laundry ordering process",
+    title: "Klaso",
+    category: "E-commerce platform",
+    screenshot: "/assets/bd/home.png",
+    short: "E-commerce platform for casual hoodies and shoes",
     description:
-      "A web-based laundry management system developed for Laundry Berkah in Amplas, Medan. It is designed to streamline transaction management, the recording of customer orders, and the monitoring of laundry status, with the goal of enhancing operational business efficiency.",
-    problem: "Customers located far away find it difficult to visit in person.",
-    solution: "Developing a system with tracking and payment features.",
-    features: ["Automatic calculation based on laundry weight", "Location tracking", "Shipment tracking"],
-    tech: ["Laravel", "Tailwind CSS", "JavaScript", "PostgreSQL", "Leaflet", "Google Maps"],
-    challenges: "-",
-    contribution: "Setting up the database, building business logic, and creating relationships between models.",
-    repo: "https://github.com/JohannesMRS/pkm-amplas",
+      "KLASO is a marketplace-based e-commerce platform designed to connect sellers and customers in the casual fashion industry, with a primary focus on shoes and hoodies. The platform aims to provide a modern, intuitive, and responsive shopping experience while enabling multiple sellers to showcase and manage their products in one integrated marketplace.",
+    problem: "",
+    solution: "Marketing and promoting their products or services through digital platforms such as this website",
+    features: [
+      "Seller management",
+      "Product and service management",
+      "Product and service search",
+      "Product and service catalog",
+      "Seller profile",
+      "Product and service details",
+    ],
+    tech: ["Laravel", "TailwindCSS", "JavaScript", "PostgreSQL", "Localization"],
+    challenges:
+      "The website does not support an integrated payment system, as payments are handled via WhatsApp directly with each seller.",
+    contribution:
+      "Designing database structures, developing controllers, and implementing database queries using ORM to support data management and application business workflows, as well as creating AI agent prompts for the frontend.",
+    repo: "",
     live: "",
   },
+  
   {
-    title: "Point Of Sales",
+    title: "SIPADES",
     category: "POS",
-    screenshot: "/assets/POS/kasir.png",
-    short: "Web-based POS application",
+    screenshot: "/assets/sipades/home.jpg",
+    short: "Sistem Informasi dan Transparansi Anggaran Desa",
     description:
-      "The POS System is a web-based cashier application designed to help businesses efficiently manage sales transactions, product inventory, and financial reports. The system features an innovative interface that streamlines the transaction process, tracks stock availability, and generates structured, easy-to-interpret sales reports.",
-    problem: "Transaction recording is still manual and prone to loss.",
-    solution: "creating an application that includes transaction and financial record-keeping capabilities",
+      "SIPADES (Sistem Informasi Transparansi Anggaran dan Pengawasan Desa) is a web-based information system concept designed to promote transparency and public participation in village financial management. The platform aims to provide accessible information regarding village budgets, financial allocations, development programs, and budget realization",
+    problem: "Information regarding village transparency is still available at the village office, displayed on a large signboard.",
+    solution: "Developing a website that can be accessed from anywhere and at any time to view village budget transparency.",
     features: ["Point of Sale", "Product Management", "Inventory Management", "Transaction History"],
     tech: ["Laravel", "Laravel Reverb", "Inertia.js", "TailwindCSS", "JavaScript", "Oracle"],
     challenges: "-",
@@ -152,28 +158,23 @@ export const PROJECTS: Project[] = [
   //   live: "",
   // },
   {
-    title: "Klaso",
-    category: "E-commerce platform",
-    screenshot: "/assets/bd/home.png",
-    short: "E-commerce platform for casual hoodies and shoes",
-    description:
-      "KLASO is a marketplace-based e-commerce platform designed to connect sellers and customers in the casual fashion industry, with a primary focus on shoes and hoodies. The platform aims to provide a modern, intuitive, and responsive shopping experience while enabling multiple sellers to showcase and manage their products in one integrated marketplace.",
-    problem: "",
-    solution: "Marketing and promoting their products or services through digital platforms such as this website",
-    features: [
-      "Seller management",
-      "Product and service management",
-      "Product and service search",
-      "Product and service catalog",
-      "Seller profile",
-      "Product and service details",
+    title: "Sistem Informasi Laundry Berkah",
+    category: "Web App",
+    screenshot: "/assets/Laundry/home.jpeg",
+    screenshots: [
+      { src: "/assets/Laundry/dashboardadmin.jpeg", alt: "Admin dashboard" },
+      { src: "/assets/Laundry/dashboardpelanggan.jpeg", alt: "Customer dashboard" },
     ],
-    tech: ["Laravel", "TailwindCSS", "JavaScript", "PostgreSQL", "Localization"],
-    challenges:
-      "The website does not support an integrated payment system, as payments are handled via WhatsApp directly with each seller.",
-    contribution:
-      "Designing database structures, developing controllers, and implementing database queries using ORM to support data management and application business workflows, as well as creating AI agent prompts for the frontend.",
-    repo: "",
+    short: "Digitizing the laundry ordering process",
+    description:
+      "A web-based laundry management system developed for Laundry Berkah in Amplas, Medan. It is designed to streamline transaction management, the recording of customer orders, and the monitoring of laundry status, with the goal of enhancing operational business efficiency.",
+    problem: "Customers located far away find it difficult to visit in person.",
+    solution: "Developing a system with tracking and payment features.",
+    features: ["Automatic calculation based on laundry weight", "Location tracking", "Shipment tracking"],
+    tech: ["Laravel", "Tailwind CSS", "JavaScript", "PostgreSQL", "Leaflet", "Google Maps"],
+    challenges: "-",
+    contribution: "Setting up the database, building business logic, and creating relationships between models.",
+    repo: "https://github.com/JohannesMRS/pkm-amplas",
     live: "",
   },
 ];

@@ -11,7 +11,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent / "public"
 SRC = ROOT / "assets"
-DIRS = ["organizations", "achievements", "Laundry", "POS", "bd"]
+DIRS = ["organizations", "achievements", "Laundry", "POS", "bd", "sipades"]
 SIZES = {"thumb": 480, "full": 1600}
 
 for d in DIRS:
