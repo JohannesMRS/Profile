@@ -4,6 +4,7 @@ import ProjectDialog from "../ui/ProjectDialog";
 import MemoryBoard from "@/components/ui/MemoryBoard";
 
 import Lightbox from "../ui/Lightbox";
+import T from "../ui/T";
 
 const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
@@ -20,10 +21,10 @@ export function Hero() {
       </h1>
       <div className="mt-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
         <p data-intro style={{ "--i": 2 } as React.CSSProperties} className="max-w-[44ch] text-muted">
-          Web developer from Medan who breaks every problem into small, honest pieces.
+          <T v={{ en: "Web developer from Medan who breaks every problem into small, honest pieces.", id: "Web developer dari Medan yang memecah setiap masalah menjadi bagian kecil yang jujur." }} />
         </p>
         <a data-intro style={{ "--i": 3 } as React.CSSProperties} href="#skills" className="group inline-flex min-h-11 items-center gap-3 text-xs">
-          <span className="border-b border-lamp pb-0.5 transition-colors duration-[var(--dur-micro)] group-hover:text-lamp">Turn on the lamp</span>
+          <span className="border-b border-lamp pb-0.5 transition-colors duration-[var(--dur-micro)] group-hover:text-lamp"><T v={{ en: "Turn on the lamp", id: "Nyalakan lampunya" }} /></span>
         </a>
       </div>
     </section>
@@ -32,19 +33,19 @@ export function Hero() {
 
 export function Skills() {
   return (
-    <Section id="skills" object="the notebook" word="notes">
-      <Title id="skills">What I can do, written down.</Title>
+    <Section id="skills" object="the notebook" word={{ en: "notes", id: "catatan" }}>
+      <Title id="skills">{{ en: "What I can do, written down.", id: "Yang bisa saya kerjakan, tertulis." }}</Title>
       <ol data-reveal-stagger className="mt-14">
         {SKILLS.map((s) => (
-          <li key={s.title} className="grid gap-2 border-t border-line py-7 md:grid-cols-[14rem_1fr] md:gap-8">
+          <li key={s.title.en} className="grid gap-2 border-t border-line py-7 md:grid-cols-[14rem_1fr] md:gap-8">
             <div>
-              <h3 className="font-display text-2xl leading-tight">{s.title}</h3>
-              <p className="mt-1 text-sm text-muted">{s.desc}</p>
+              <h3 className="font-display text-2xl leading-tight"><T v={s.title} /></h3>
+              <p className="mt-1 text-sm text-muted"><T v={s.desc} /></p>
             </div>
             <p className="text-sm leading-7 md:pt-1">
               {s.items.map((it, i) => (
-                <span key={it}>
-                  {it}
+                <span key={it.en}>
+                  <T v={it} />
                   {i < s.items.length - 1 && <span className="mx-2 text-lamp-dim">/</span>}
                 </span>
               ))}
@@ -58,8 +59,8 @@ export function Skills() {
 
 export function Stack() {
   return (
-    <Section id="stack" object="the keyboard" word="keys" side="right">
-      <Title id="stack">Tools under my fingers.</Title>
+    <Section id="stack" object="the keyboard" word={{ en: "keys", id: "tuts" }} side="right">
+      <Title id="stack">{{ en: "Tools under my fingers.", id: "Alat di ujung jari saya." }}</Title>
       <div className="mt-14 space-y-10">
         {STACK.map((g) => (
           <div key={g.category}>
@@ -67,12 +68,11 @@ export function Stack() {
             <ul data-reveal-stagger className="mt-4 flex flex-wrap gap-2.5">
               {g.items.map((t) => (
                 <li key={t.name}>
-                  <kbd
-                    title={t.note}
+                  <kbd translate="no"
                     className="inline-flex flex-col rounded-[3px] border border-line border-b-[3px] bg-surface px-3.5 pb-1.5 pt-2 font-mono text-sm transition-transform duration-[var(--dur-micro)] hover:translate-y-0.5 hover:border-b hover:border-lamp-dim"
                   >
                     {t.name}
-                    <span className="text-[11px] text-muted">{t.note}</span>
+                    <span className="text-[11px] text-muted" translate="yes"><T v={t.note} /></span>
                   </kbd>
                 </li>
               ))}
@@ -86,8 +86,8 @@ export function Stack() {
 
 export function Projects() {
   return (
-    <Section id="projects" object="the monitor" word="work">
-      <Title id="projects">Things I&apos;ve shipped.</Title>
+    <Section id="projects" object="the monitor" word={{ en: "work", id: "karya" }}>
+      <Title id="projects">{{ en: "Things I've shipped.", id: "Yang sudah saya rilis." }}</Title>
       <ul data-reveal-stagger className="mt-14 border-b border-line">
         {PROJECTS.map((p, i) => (
           <li key={p.title}>
@@ -101,22 +101,22 @@ export function Projects() {
 
 export function Organization() {
   return (
-    <Section id="organization" object="the corkboard" word="people" side="right">
-      <Title id="organization">Where I learned to lead.</Title>
+    <Section id="organization" object="the corkboard" word={{ en: "people", id: "orang" }} side="right">
+      <Title id="organization">{{ en: "Where I learned to lead.", id: "Tempat saya belajar memimpin." }}</Title>
       <ol className="mt-14 space-y-16">
         {ORGANIZATIONS.map((o, i) => (
           <li key={o.period} data-reveal className="grid gap-6 sm:grid-cols-[10rem_1fr]">
             <MemoryBoard
               images={o.images}
-              title={`${o.role}, ${o.period}`}
+              title={{ en: `${o.role.en}, ${o.period}`, id: `${o.role.id}, ${o.period}` }}
               period={o.period}
               className={`aspect-[4/5] w-40 border-[6px] border-b-[22px] border-fg/90 shadow-2xl ${i % 2 ? "rotate-2" : "-rotate-2"}`}
             />
             <div>
               <p className="text-xs tabular-nums text-lamp">{o.period}</p>
-              <h3 className="mt-2 font-display text-3xl leading-tight">{o.role}</h3>
+              <h3 className="mt-2 font-display text-3xl leading-tight"><T v={o.role} /></h3>
               <p className="mt-1 text-sm text-muted">{o.name}</p>
-              <p className="mt-4 max-w-[60ch] text-sm text-muted">{o.description}</p>
+              <p className="mt-4 max-w-[60ch] text-sm text-muted"><T v={o.description} /></p>
             </div>
           </li>
         ))}
@@ -127,20 +127,20 @@ export function Organization() {
 
 export function Achievements() {
   return (
-    <Section id="achievements" object="the shelf" word="proof">
-      <Title id="achievements">Paper trail.</Title>
+    <Section id="achievements" object="the shelf" word={{ en: "proof", id: "bukti" }}>
+      <Title id="achievements">{{ en: "Paper trail.", id: "Jejak di atas kertas." }}</Title>
       <ul data-reveal-stagger className="mt-14">
         {ACHIEVEMENTS.map((a) => (
-          <li key={a.title} className="grid grid-cols-[4.5rem_1fr] gap-x-5 gap-y-3 border-t border-line py-7 sm:grid-cols-[4ch_1fr_4.5rem] sm:gap-x-8">
+          <li key={a.title.en} className="grid grid-cols-[4.5rem_1fr] gap-x-5 gap-y-3 border-t border-line py-7 sm:grid-cols-[4ch_1fr_4.5rem] sm:gap-x-8">
             <span className="hidden text-xs tabular-nums text-lamp sm:block sm:pt-1.5">{a.year}</span>
             <Lightbox images={a.images} title={a.title} className="row-span-2 aspect-[4/3] w-[4.5rem] sm:order-last sm:row-span-1" />
             <div>
-              <h3 className="font-display text-2xl leading-tight">{a.title}</h3>
+              <h3 className="font-display text-2xl leading-tight"><T v={a.title} /></h3>
               <p className="mt-1 text-xs text-muted">
                 {a.issuer}
                 <span className="block text-lamp sm:hidden">{a.year}</span>
               </p>
-              <p className="mt-3 max-w-[60ch] text-sm text-muted">{a.description}</p>
+              <p className="mt-3 max-w-[60ch] text-sm text-muted"><T v={a.description} /></p>
             </div>
           </li>
         ))}
@@ -151,8 +151,8 @@ export function Achievements() {
 
 export function About() {
   return (
-    <Section id="about" object="the photo frame" word="me" side="right">
-      <Title id="about">The person behind the desk.</Title>
+    <Section id="about" object="the photo frame" word={{ en: "me", id: "saya" }} side="right">
+      <Title id="about">{{ en: "The person behind the desk.", id: "Orang di balik meja ini." }}</Title>
       <div className="mt-14 grid gap-10 sm:grid-cols-[13rem_1fr]">
         <figure data-reveal data-portrait>
           <div className="group relative aspect-[4/5] overflow-hidden border border-line bg-surface">
@@ -173,9 +173,9 @@ export function About() {
         </figure>
         <dl data-reveal-stagger className="space-y-7">
           {ABOUT.map((a, i) => (
-            <div key={a.t}>
-              <dt className="text-xs text-muted">{a.t}</dt>
-              <dd className={`mt-1.5 ${i === 0 ? "font-display text-2xl leading-snug" : "text-sm"}`}>{a.p}</dd>
+            <div key={a.t.en}>
+              <dt className="text-xs text-muted"><T v={a.t} /></dt>
+              <dd className={`mt-1.5 ${i === 0 ? "font-display text-2xl leading-snug" : "text-sm"}`}><T v={a.p} /></dd>
             </div>
           ))}
         </dl>
@@ -190,7 +190,7 @@ export function Contact() {
     <footer id="contact" tabIndex={-1} aria-labelledby="contact-title" className="relative z-10 flex min-h-dvh flex-col justify-between px-5 md:px-10 pt-40 pb-10">
       <div>
         <h2 id="contact-title" data-reveal className="font-display italic text-[clamp(3.5rem,13vw,13rem)] leading-[0.85] tracking-[-0.045em]">
-          Let&apos;s talk
+          <T v={{ en: "Let's talk", id: "Mari ngobrol" }} />
           <span className="text-lamp">.</span>
         </h2>
         {email && (
@@ -209,7 +209,7 @@ export function Contact() {
             <li key={c.label}>
               <a href={c.href} {...ext(c.href)} className="inline-flex min-h-11 items-center hover:text-lamp">
                 {c.label}
-                <span className="sr-only"> (opens in new tab)</span>
+                <span className="sr-only"><T v={{ en: " (opens in new tab)", id: " (buka di tab baru)" }} /></span>
               </a>
             </li>
           ))}

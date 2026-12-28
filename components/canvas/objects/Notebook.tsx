@@ -91,7 +91,7 @@ export default function Notebook() {
       ))}
       {/* turning pages, hinged at the spine (x = 0) */}
       {SKILLS.map((s, k) => (
-        <group key={s.title} ref={(g) => void (pages.current[k] = g)} position={[0, 0.024, 0]}>
+        <group key={s.title.en} ref={(g) => void (pages.current[k] = g)} position={[0, 0.024, 0]}>
           <mesh position={[PAGE_W / 2 + 0.005, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow>
             <planeGeometry args={[PAGE_W, PAGE_D]} />
             <meshStandardMaterial map={paper} roughness={0.95} side={2} />

@@ -41,7 +41,7 @@ export default function Shelf() {
         </mesh>
       ))}
       {ACHIEVEMENTS.map((a, i) => (
-        <group key={a.title} position={[-0.255 + (i * 0.51) / (n - 1), 0.105, 0]} ref={(g) => void (medals.current[i] = g)}>
+        <group key={a.title.en} position={[-0.255 + (i * 0.51) / (n - 1), 0.105, 0]} ref={(g) => void (medals.current[i] = g)}>
           {/* ribbon */}
           <mesh position={[0, 0.075, -0.004]}>
             <boxGeometry args={[0.03, 0.07, 0.003]} />

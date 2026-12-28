@@ -1,4 +1,6 @@
 import type { SectionId } from "@/lib/data";
+import type { Text } from "@/lib/i18n";
+import T from "../ui/T";
 
 /**
  * Shared section shell. Three parallax layers:
@@ -17,7 +19,7 @@ export default function Section({
   id: SectionId;
   /** the desk object this section is anchored to, e.g. "the notebook" (documentation; the 3D scene owns it) */
   object: string;
-  word: string;
+  word: Text;
   side?: "left" | "right";
   children: React.ReactNode;
   className?: string;
@@ -39,7 +41,7 @@ export default function Section({
         data-speed="0.6"
         className={`pointer-events-none absolute top-24 select-none font-display italic leading-[0.8] tracking-[-0.04em] text-fg/[0.045] text-[clamp(6rem,24vw,22rem)] whitespace-nowrap ${side === "left" ? "right-[-4vw]" : "left-[-4vw]"}`}
       >
-        {word}
+        <T v={word} />
       </p>
       <div className={`relative md:w-[min(46rem,58%)] ${side === "right" ? "md:ml-auto" : ""}`}>
         {children}
@@ -48,14 +50,14 @@ export default function Section({
   );
 }
 
-export function Title({ id, children }: { id: string; children: React.ReactNode }) {
+export function Title({ id, children }: { id: string; children: Text }) {
   return (
     <h2
       id={`${id}-title`}
       data-reveal
       className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.92] tracking-[-0.03em] text-balance"
     >
-      {children}
+      <T v={children} />
     </h2>
   );
 }

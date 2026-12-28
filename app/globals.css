@@ -118,3 +118,7 @@ body {
 @media (hover: hover) { .polaroid:hover { scale: 1.03; } }
 .pin { background: radial-gradient(circle at 35% 35%, var(--color-lamp), var(--color-lamp-dim) 75%); }
 @media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } .polaroid:hover { scale: none; } }
+
+/* Language switch (components/ui/T.tsx): both languages are in the HTML, <html lang> picks one. */
+html:lang(id) [data-t="en"],
+html:not(:lang(id)) [data-t="id"] { display: none; }

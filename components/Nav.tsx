@@ -1,11 +1,41 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { NAV, type SectionId } from "@/lib/data";
+import { setLang, useLang } from "@/lib/i18n";
+import { measureSections } from "@/lib/scroll-store";
+import T from "./ui/T";
+
+/** EN / ID switch. The active language is marked by CSS on <html lang>, so it is right before hydration. */
+function LangSwitch({ className = "" }: { className?: string }) {
+  const lang = useLang();
+  const next = lang === "id" ? "en" : "id";
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setLang(next);
+        // Copy length changes section heights: re-measure the camera stops and scroll triggers.
+        requestAnimationFrame(() => {
+          measureSections();
+          ScrollTrigger.refresh();
+        });
+      }}
+      aria-label={next === "id" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}
+      className={`inline-flex min-h-11 items-center gap-1.5 px-2 text-xs text-muted hover:text-fg ${className}`}
+    >
+      <span className="[:root:not(:lang(id))_&]:text-fg">EN</span>
+      <span aria-hidden="true">/</span>
+      <span className="[:root:lang(id)_&]:text-fg">ID</span>
+    </button>
+  );
+}
 
 export default function Nav() {
   const [active, setActive] = useState<SectionId>("home");
   const [open, setOpen] = useState(false);
+  const lang = useLang();
 
   // Active section: the one crossing the middle of the viewport.
   useEffect(() => {
@@ -45,7 +75,7 @@ export default function Nav() {
           JMRS<span className="text-lamp">.</span>
         </a>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label={lang === "id" ? "Utama" : "Main"} className="hidden lg:block">
           <ul className="flex gap-6 text-xs">
             {NAV.map((n) => (
               <li key={n.id}>
@@ -54,7 +84,7 @@ export default function Nav() {
                   aria-current={active === n.id ? "location" : undefined}
                   className="relative py-2 text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg aria-[current]:text-fg"
                 >
-                  {n.label}
+                  <T v={n.label} />
                   <span
                     aria-hidden="true"
                     className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-lamp transition-transform duration-500 ease-[var(--ease-out)] ${active === n.id ? "scale-x-100" : "scale-x-0"}`}
@@ -65,9 +95,11 @@ export default function Nav() {
           </ul>
         </nav>
 
-        <span className="hidden lg:block text-xs tabular-nums text-muted" aria-hidden="true">
-          {String(index + 1).padStart(2, "0")} / {String(NAV.length).padStart(2, "0")}
-        </span>
+        <div className="flex items-center gap-4">
+          <span className="hidden lg:block text-xs tabular-nums text-muted" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")} / {String(NAV.length).padStart(2, "0")}
+          </span>
+          <LangSwitch />
 
         <button
           type="button"
@@ -76,8 +108,9 @@ export default function Nav() {
           aria-controls="mobile-nav"
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? <T v={{ en: "Close", id: "Tutup" }} /> : "Menu"}
         </button>
+        </div>
       </div>
     </header>
 
@@ -98,7 +131,7 @@ export default function Nav() {
                 className="flex items-baseline gap-4 py-2 font-display text-5xl italic aria-[current]:text-lamp"
               >
                 <span className="font-mono not-italic text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                {n.label}
+                <T v={n.label} />
               </a>
             </li>
           ))}

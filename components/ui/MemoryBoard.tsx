@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import type { Img } from "@/lib/data";
 import { variant } from "@/lib/images";
 import { openDialog, unlockScroll } from "@/lib/modal";
+import { tr, useLang, type Text } from "@/lib/i18n";
+import T from "./T";
 
 /** Stable pseudo-random tilt/offset per photo, so the board looks pinned by hand but never reshuffles. */
 const jitter = (i: number, salt: number) => {
@@ -17,7 +19,8 @@ const jitter = (i: number, salt: number) => {
  * and a click without a drag enlarges one. The board scrolls when photos overflow,
  * so 15 or more fit on a phone.
  */
-export default function MemoryBoard({ images, title, period, className = "" }: { images: Img[]; title: string; period: string; className?: string }) {
+export default function MemoryBoard({ images, title, period, className = "" }: { images: Img[]; title: Text; period: string; className?: string }) {
+  const lang = useLang();
   const dialog = useRef<HTMLDialogElement>(null);
   const offsets = useRef<Record<number, { x: number; y: number }>>({});
   const drag = useRef<{ i: number; sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
@@ -64,7 +67,7 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
         }}
         className={`group relative block overflow-hidden bg-surface outline outline-1 -outline-offset-1 outline-transparent transition-[outline-color] duration-[var(--dur-micro)] hover:outline-lamp ${className}`}
       >
-        <span className="sr-only">Open photos: {title}</span>
+        <span className="sr-only"><T v={{ en: "Open photos: ", id: "Buka foto: " }} /><T v={title} /></span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={variant(images[0].src, "thumb")}
@@ -78,7 +81,7 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
         {n > 1 && (
           <span className="absolute bottom-2 right-2 bg-bg/80 px-1.5 text-[11px] tabular-nums">
             <span className="sr-only">, </span>+{n - 1}
-            <span className="sr-only"> more</span>
+            <span className="sr-only"><T v={{ en: " more", id: " lainnya" }} /></span>
           </span>
         )}
       </button>
@@ -86,7 +89,7 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
       <dialog
         ref={dialog}
         data-lenis-prevent
-        aria-label={title}
+        aria-label={tr(title, lang)}
         onClose={() => {
           setOpen(null);
           unlockScroll();
@@ -103,9 +106,9 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
         <div className="flex h-full flex-col gap-4 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:gap-5 sm:p-8">
           <header className="flex items-start justify-between gap-4 px-2">
             <div>
-              <h2 className="font-display text-3xl leading-tight text-balance sm:text-4xl">{title}</h2>
+              <h2 className="font-display text-3xl leading-tight text-balance sm:text-4xl"><T v={title} /></h2>
               <p className="mt-1 text-sm text-muted">
-                {n} photos. Drag them around, or tap one to enlarge.
+                {n} <T v={{ en: "photos. Drag them around, or tap one to enlarge.", id: "foto. Geser sesukamu, atau ketuk satu untuk memperbesar." }} />
               </p>
             </div>
             <button
@@ -113,7 +116,7 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
               onClick={() => dialog.current?.close()}
               className="min-h-11 shrink-0 rounded-full border border-line px-4 text-sm hover:border-lamp hover:text-lamp"
             >
-              Close
+              <T v={{ en: "Close", id: "Tutup" }} />
             </button>
           </header>
 
@@ -130,7 +133,7 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
                 >
                   <button
                     type="button"
-                    aria-label={`Enlarge: ${img.alt || title}`}
+                    aria-label={`${lang === "id" ? "Perbesar" : "Enlarge"}: ${tr(img.alt || title, lang)}`}
                     onPointerDown={(e) => onDown(e, i)}
                     onPointerMove={onMove}
                     onPointerUp={onUp}
@@ -150,7 +153,7 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
                       decoding="async"
                       className="pointer-events-none block aspect-[4/3] w-full object-cover"
                     />
-                    <span className="block px-0.5 py-2 font-display text-sm leading-snug text-ink sm:text-base">{img.alt}</span>
+                    <span className="block px-0.5 py-2 font-display text-sm leading-snug text-ink sm:text-base">{img.alt && <T v={img.alt} />}</span>
                   </button>
                 </li>
               ))}
@@ -166,7 +169,7 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={variant(shown.src, "full")}
-              alt={shown.alt ?? ""}
+              alt={shown.alt ? tr(shown.alt, lang) : ""}
               width={1600}
               height={1000}
               decoding="async"
@@ -176,16 +179,16 @@ export default function MemoryBoard({ images, title, period, className = "" }: {
               <p className="text-sm tabular-nums text-muted" aria-live="polite">
                 {period}, {open! + 1}/{n}
               </p>
-              <h3 className="font-display text-3xl leading-tight text-balance break-words">{shown.alt}</h3>
+              <h3 className="font-display text-3xl leading-tight text-balance break-words">{shown.alt && <T v={shown.alt} />}</h3>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => setOpen((open! - 1 + n) % n)} className="min-h-11 rounded-full border border-line px-4 text-sm hover:border-lamp hover:text-lamp">
-                  Previous
+                  <T v={{ en: "Previous", id: "Sebelumnya" }} />
                 </button>
                 <button type="button" onClick={() => setOpen((open! + 1) % n)} className="min-h-11 rounded-full border border-line px-4 text-sm hover:border-lamp hover:text-lamp">
-                  Next
+                  <T v={{ en: "Next", id: "Berikutnya" }} />
                 </button>
                 <button type="button" autoFocus onClick={() => setOpen(null)} className="min-h-11 rounded-full border border-lamp px-4 text-sm text-lamp hover:bg-lamp hover:text-bg">
-                  Back to board
+                  <T v={{ en: "Back to board", id: "Kembali ke papan" }} />
                 </button>
               </div>
             </div>
