@@ -8,28 +8,48 @@ import { applyTheme, followSystemTheme, useTheme } from "@/lib/theme";
 import { measureSections } from "@/lib/scroll-store";
 import T from "./ui/T";
 
-/** EN / ID switch. The active language is marked by CSS on <html lang>, so it is right before hydration. */
-function LangSwitch({ className = "" }: { className?: string }) {
+const LANGS = [
+  { code: "en", label: "EN", name: "English", on: "[:root:not(:lang(id))_&]:bg-fg [:root:not(:lang(id))_&]:text-bg" },
+  { code: "id", label: "ID", name: "Bahasa Indonesia", on: "[:root:lang(id)_&]:bg-fg [:root:lang(id)_&]:text-bg" },
+] as const;
+
+/**
+ * Language as a two-segment pill: the active language is filled, the other is a plain
+ * option you can press. The fill is CSS on <html lang>, so it is right before hydration;
+ * aria-pressed follows once React knows the language.
+ */
+function LangSwitch() {
   const lang = useLang();
-  const next = lang === "id" ? "en" : "id";
   return (
-    <button
-      type="button"
-      onClick={() => {
-        setLang(next);
-        // Copy length changes section heights: re-measure the camera stops and scroll triggers.
-        requestAnimationFrame(() => {
-          measureSections();
-          ScrollTrigger.refresh();
-        });
-      }}
-      className={`inline-flex min-h-11 items-center gap-1.5 px-2 text-xs text-muted hover:text-fg ${className}`}
-    >
-      <span className="[:root:not(:lang(id))_&]:text-fg">EN</span>
-      <span aria-hidden="true">/</span>
-      <span className="[:root:lang(id)_&]:text-fg">ID</span>
-      <span className="sr-only">{next === "id" ? ", ganti ke Bahasa Indonesia" : ", switch to English"}</span>
-    </button>
+    <div role="group" aria-label={lang === "id" ? "Bahasa" : "Language"} className="flex items-center gap-2">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 text-muted" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+      </svg>
+      <div className="flex rounded-full border border-line p-0.5">
+        {LANGS.map((l) => (
+          <button
+            key={l.code}
+            type="button"
+            lang={l.code}
+            aria-pressed={lang === l.code}
+            aria-label={`${l.label}, ${l.name}`}
+            onClick={() => {
+              if (lang === l.code) return;
+              setLang(l.code);
+              // Copy length changes section heights: re-measure the camera stops and scroll triggers.
+              requestAnimationFrame(() => {
+                measureSections();
+                ScrollTrigger.refresh();
+              });
+            }}
+            className={`min-h-9 min-w-10 rounded-full px-3 text-xs text-muted transition-colors duration-[var(--dur-micro)] hover:text-fg ${l.on}`}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -93,7 +113,6 @@ export default function Nav() {
     };
   }, [open]);
 
-  const index = NAV.findIndex((n) => n.id === active);
 
   return (
     <>
@@ -126,9 +145,6 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2 lg:gap-4">
-          <span className="hidden lg:block text-xs tabular-nums text-muted" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")} / {String(NAV.length).padStart(2, "0")}
-          </span>
           <LangSwitch />
           <ThemeSwitch />
 
