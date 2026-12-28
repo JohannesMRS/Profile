@@ -126,14 +126,39 @@ export const PROJECTS: Project[] = [
     repo: "",
     live: "",
   },
+  // {
+  //   title: "Bussiness Development Katalog",
+  //   category: "Katalog Product",
+  //   screenshot: "/assets/bd/home.png",
+  //   short: "Landing page with a product catalog",
+  //   description:
+  //     "This landing page serves as a promotional platform and product catalog for products created by students of the Medan State Polytechnic. It showcases a variety of products registered through the Business Development platform, making it easy for potential customers to discover student-made products in a single location. The platform employs a business model based on renting digital storefronts to sellers via a monthly subscription fee. Project development focuses on presenting product information in an engaging manner, ensuring intuitive navigation, and providing a responsive design to support digital marketing and foster the growth of student businesses.",
+  //   problem: "Many students struggle to promote the products or services they are working on.",
+  //   solution: "Marketing and promoting their products or services through digital platforms such as this website",
+  //   features: [
+  //     "Seller management",
+  //     "Product and service management",
+  //     "Product and service search",
+  //     "Product and service catalog",
+  //     "Seller profile",
+  //     "Product and service details",
+  //   ],
+  //   tech: ["Laravel", "TailwindCSS", "JavaScript", "PostgreSQL", "Localization"],
+  //   challenges:
+  //     "The website does not support an integrated payment system, as payments are handled via WhatsApp directly with each seller.",
+  //   contribution:
+  //     "Designing database structures, developing controllers, and implementing database queries using ORM to support data management and application business workflows, as well as creating AI agent prompts for the frontend.",
+  //   repo: "",
+  //   live: "",
+  // },
   {
-    title: "Bussiness Development Katalog",
-    category: "Katalog Product",
+    title: "Klaso",
+    category: "E-commerce platform",
     screenshot: "/assets/bd/home.png",
-    short: "Landing page with a product catalog",
+    short: "E-commerce platform for casual hoodies and shoes",
     description:
-      "This landing page serves as a promotional platform and product catalog for products created by students of the Medan State Polytechnic. It showcases a variety of products registered through the Business Development platform, making it easy for potential customers to discover student-made products in a single location. The platform employs a business model based on renting digital storefronts to sellers via a monthly subscription fee. Project development focuses on presenting product information in an engaging manner, ensuring intuitive navigation, and providing a responsive design to support digital marketing and foster the growth of student businesses.",
-    problem: "Many students struggle to promote the products or services they are working on.",
+      "KLASO is a marketplace-based e-commerce platform designed to connect sellers and customers in the casual fashion industry, with a primary focus on shoes and hoodies. The platform aims to provide a modern, intuitive, and responsive shopping experience while enabling multiple sellers to showcase and manage their products in one integrated marketplace.",
+    problem: "",
     solution: "Marketing and promoting their products or services through digital platforms such as this website",
     features: [
       "Seller management",
